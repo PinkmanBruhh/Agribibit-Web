@@ -19,8 +19,14 @@
 }
 .txs-icon-wrap {
   position: relative;
-  display: inline-block;
-  margin-bottom: var(--sp-4);
+  display: block;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto var(--sp-5);
+}
+.txs-card .eyebrow {
+  display: block;
+  margin-bottom: var(--sp-1);
 }
 .txs-icon {
   width: 80px;

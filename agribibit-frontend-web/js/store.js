@@ -296,7 +296,7 @@ const ProductReviews = (() => {
 })();
 
 /* FOTO HERO */
-const DEFAULT_HERO_IMG = './assets/images/hero-plant.jpg';
+const DEFAULT_HERO_IMG = './assets/images/hero-cactus.png';
 function getHeroImage() {
   try {
     localStorage.removeItem('agribibit.heroMode');

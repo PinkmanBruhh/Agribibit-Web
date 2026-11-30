@@ -1,5 +1,5 @@
 (function () {
-  var A = AgriData, PER = 6;
+  var A = AgriData, PER = 10;
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var rp = function (n) { return 'Rp ' + n.toLocaleString('id-ID'); };

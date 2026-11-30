@@ -51,7 +51,7 @@
 
   /* FOTO HERO WEB BUYER */
   var HKEY = 'agribibit.heroImg', HMAX = 1200;
-  var HDEF = 'assets/hero-default.jpg';
+  var HDEF = 'assets/hero-cactus.png';
   function heroGet() { try { return localStorage.getItem(HKEY); } catch (e) { return null; } }
   function heroSet(v) { try { localStorage.setItem(HKEY, v); localStorage.removeItem('agribibit.heroMode'); return true; } catch (e) { return false; } }
   function heroDel() { try { localStorage.removeItem(HKEY); localStorage.removeItem('agribibit.heroMode'); } catch (e) {  } }

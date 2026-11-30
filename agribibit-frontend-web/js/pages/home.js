@@ -26,7 +26,7 @@ Pages.home = function (view) {
           <h1 class="hero__title">Tanam Bibit, tumbuhkan masa depan <span class="text-accent">hijau</span></h1>
           <p class="hero__lead">Bibit sayur, buah, dan tanaman hias pilihan dari nursery kami — dikirim segar dengan packing aerasi dan garansi tumbuh.</p>
           <div class="hero__ctas">
-            <a href="shop.html" class="btn btn-primary btn-lg">Belanja Sekarang ${icon('ArrowRight', { size: 18 })}</a>
+            <a href="shop.html" class="btn btn-primary btn-lg" >Belanja Sekarang ${icon('ArrowRight', { size: 18 })}</a>
             <a href="#cara-kerja" class="hero__watch">
               <span class="icon-btn icon-btn--neutral">${icon('Play', { size: 16, fill: true })}</span>
               Lihat Cara Kerja
@@ -41,7 +41,7 @@ Pages.home = function (view) {
 
         <div class="hero__visual">
           <div class="hero__glow" aria-hidden="true"></div>
-          <img src="${esc(getHeroImage())}" alt="Tanaman Monstera rimbun dalam pot keramik krem" class="hero__img" fetchpriority="high" />
+          <img src="${esc(getHeroImage())}" alt="Kaktus hijau rimbun dalam pot keramik putih" class="hero__img" fetchpriority="high" />
           <svg class="hero__curves" viewBox="0 0 520 520" fill="none" aria-hidden="true">
             <path d="M392 92c-40 4-66 22-82 54" />
             <path d="M110 236c26 8 44 26 52 52" />
