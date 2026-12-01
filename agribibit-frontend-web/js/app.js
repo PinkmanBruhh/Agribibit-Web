@@ -88,8 +88,8 @@ function bindGlobalEvents() {
     if (ev.key === 'agribibit.db.catalog') {
       if (typeof syncProductsFromAdmin === 'function') syncProductsFromAdmin();
 
-      Router.go(Router.path());
       toast('Katalog diperbarui', 'Data produk disinkronkan dari Admin.');
+      setTimeout(() => location.reload(), 400);
     }
   });
 }

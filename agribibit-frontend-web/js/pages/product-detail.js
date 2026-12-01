@@ -51,30 +51,10 @@ Pages.productDetail = function (view, params) {
     }) || null;
   }
 
-  view.innerHTML = `
-  <div class="pd-page">
-    <div class="container">
-      <nav class="pd-breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html" class="pd-breadcrumb__link">Home</a>${icon('ChevronRight', { size: 14 })}
-        <a href="shop.html" class="pd-breadcrumb__link">Shop</a>${icon('ChevronRight', { size: 14 })}
-        <span class="pd-breadcrumb__link">${esc(product.category)}</span>${icon('ChevronRight', { size: 14 })}
-        <span class="pd-breadcrumb__current">${esc(product.name)}</span>
-      </nav>
-
-      <div class="pd-grid">
-        <div class="pd-gallery" id="pd-gallery"></div>
-        <div class="pd-info" id="pd-info"></div>
-      </div>
-
-      <section class="pd-tabs-card reveal">
-        <div id="pd-tabs"></div>
-      </section>
-
-      <section class="pd-panel reveal" id="ulasan">
-        <div id="pd-reviews"></div>
-      </section>
-    </div>
-  </div>`;
+  const catCrumb = view.querySelector('#pd-cat-crumb');
+  const nameCrumb = view.querySelector('#pd-name-crumb');
+  if (catCrumb) catCrumb.textContent = product.category;
+  if (nameCrumb) nameCrumb.textContent = product.name;
 
   const $ = (sel) => view.querySelector(sel);
 

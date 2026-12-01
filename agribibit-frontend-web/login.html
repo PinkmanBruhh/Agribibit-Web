@@ -20,6 +20,112 @@
   <script src="js/app.js" defer></script>
 </head>
 <body data-page="login" class="is-auth-page">
-  <main id="app"></main>
+  <!-- KONTEN HALAMAN AUTENTIKASI -->
+  <main id="app">
+    <div class="view">
+    <div class="auth-page">
+      <div class="auth-split">
+        <!-- PANEL KIRI -->
+        <section class="auth-hero" aria-label="AgriBibit">
+          <a href="index.html" class="auth-brand">
+            <img src="./assets/logo.png" alt="Logo AgriBibit">
+            <span>AgriBibit</span>
+          </a>
+          <h2>
+            Belanja Bibit Unggulan<br>
+            &amp; Pantau <span class="accent">Pesananmu</span>.
+          </h2>
+          <p>Masuk untuk memesan bibit sayur, buah, dan tanaman hias, lalu lacak pengirimannya sampai ke rumah.</p>
+        </section>
+
+        <!-- PANEL FORM LOGIN -->
+        <section class="auth-panel">
+          <div class="auth-form-wrap">
+            <h1>Selamat Datang Kembali</h1>
+            <p class="lead">Masuk ke akun AgriBibit Anda untuk berbelanja dan melihat status pesanan.</p>
+
+            <form id="loginForm" novalidate>
+              <div class="auth-field" id="fieldEmail">
+                <label for="login-email">Email atau Username</label>
+                <div class="auth-input">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+                    <path d="M3.5 7l8.5 6 8.5-6"/>
+                  </svg>
+                  <input id="login-email" type="text" placeholder="nama@email.com" autocomplete="username" required>
+                </div>
+                <div class="auth-error">Email atau username wajib diisi.</div>
+              </div>
+
+              <div class="auth-field" id="fieldPassword">
+                <label for="login-password">Kata Sandi</label>
+                <div class="auth-input">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="5" y="11" width="14" height="10" rx="2.5"/>
+                    <path d="M8 11V8a4 4 0 0 1 8 0v3"/>
+                  </svg>
+                  <input id="login-password" type="password" placeholder="Masukkan kata sandi" autocomplete="current-password" required>
+                  <button type="button" class="auth-toggle-pw" id="togglePw" aria-label="Tampilkan kata sandi">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="2" aria-hidden="true">
+                      <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/>
+                      <circle cx="12" cy="12" r="3"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="auth-error">Kata sandi wajib diisi.</div>
+              </div>
+
+              <div class="auth-row">
+                <label class="auth-remember">
+                  <input type="checkbox" id="remember" checked>
+                  <span>Ingat saya</span>
+                </label>
+                <a href="#" class="auth-link">Lupa kata sandi?</a>
+              </div>
+
+              <button type="submit" class="auth-btn-primary">
+                Masuk
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 12h14M13 6l6 6-6 6"/>
+                </svg>
+              </button>
+            </form>
+
+            <div class="auth-divider">atau</div>
+
+            <button type="button" class="auth-btn-google" id="btnGoogle">
+              <img src="./assets/google.svg" alt="" width="20" height="20">
+              Masuk dengan Google
+            </button>
+
+            <button type="button" class="auth-btn-guest" id="btnGuest">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="8" r="4"/>
+                <path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>
+              </svg>
+              Masuk sebagai Guest (Tamu)
+            </button>
+
+            <p class="auth-signup">
+              Belum punya akun? <a href="register.html" class="auth-link">Daftar di sini &rarr;</a>
+            </p>
+
+            <div class="auth-trust">
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/></svg>
+                Data Terenkripsi SSL 256-Bit
+              </span>
+              <span>&bull;</span>
+              <span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                Anti Spam Terverifikasi
+              </span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    </div>
+  </main>
 </body>
 </html>

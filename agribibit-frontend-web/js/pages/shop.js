@@ -43,60 +43,6 @@ Pages.shop = function (view) {
     return result;
   }
 
-  /* TEMPLATE STATIS */
-  view.innerHTML = `
-  <div class="shop-page">
-    <div class="container">
-      <nav class="shop-breadcrumb" aria-label="Breadcrumb">
-        <a href="index.html" class="shop-breadcrumb__link">Home</a>
-        <span class="shop-breadcrumb__sep">/</span>
-        <a href="shop.html" class="shop-breadcrumb__link">Shop</a>
-        <span class="shop-breadcrumb__sep">/</span>
-        <span class="shop-breadcrumb__current">Bibit &amp; Tanaman Hidup</span>
-      </nav>
-
-      <section class="shop-hero reveal">
-        ${LeafDecor('shop-hero__leaf')}
-        <div class="shop-hero__content">
-          <span class="eyebrow">${icon('Leaf', { size: 14 })} Katalog Resmi Nursery</span>
-          <h1 class="shop-hero__title">Koleksi Lengkap Bibit &amp; Tanaman Hijau</h1>
-          <p class="shop-hero__desc">Temukan berbagai pilihan bibit tanaman berkualitas tinggi langsung dari kebun pembibitan kami. Setiap bibit melalui seleksi ketat untuk memastikan pertumbuhan optimal.</p>
-          <div class="shop-hero__badges">
-            <span class="chip chip--soft">${icon('ShieldCheck', { size: 14 })} Garansi Tumbuh 14 Hari</span>
-            <span class="chip chip--soft">${icon('Package', { size: 14 })} Packing Aerasi Anti Layu</span>
-          </div>
-        </div>
-        <div class="shop-hero__media">
-          <img src="./assets/images/hero-plant.jpg" alt="Koleksi tanaman hijau AgriBibit dalam pot keramik" loading="lazy" />
-        </div>
-      </section>
-
-      <div class="shop-layout">
-        <div class="shop-sidebar-wrap" id="shop-sidebar-wrap"></div>
-
-        <div class="shop-main">
-          <div class="shop-mobile-bar">
-            <button type="button" class="btn btn-primary btn-sm" data-act="open-filter">
-              ${icon('SlidersHorizontal', { size: 15 })} Filter Bibit
-            </button>
-          </div>
-          <div id="shop-results"></div>
-        </div>
-      </div>
-
-      <section class="shop-guarantee reveal">
-        <div>
-          <div class="shop-guarantee__eyebrow">${icon('ShieldCheck', { size: 16 })} Jaminan AgriBibit</div>
-          <h2 class="shop-guarantee__title">Setiap Bibit Dilindungi Garansi Tumbuh Segar 14 Hari</h2>
-        </div>
-        <div class="shop-guarantee__actions">
-          <a href="tentang-kami.html" class="btn btn-accent">Pelajari Syarat Garansi ${icon('ArrowRight', { size: 16 })}</a>
-          <a href="hubungi-kami.html" class="btn btn-secondary">${icon('MessageCircle', { size: 16 })} Hubungi Kami</a>
-        </div>
-      </section>
-    </div>
-  </div>`;
-
   const sidebarWrap = view.querySelector('#shop-sidebar-wrap');
   const results = view.querySelector('#shop-results');
 

@@ -20,6 +20,51 @@
   <script src="js/app.js" defer></script>
 </head>
 <body data-page="registerSuccess" class="is-auth-page">
-  <main id="app"></main>
+  <!-- KONTEN HALAMAN AUTENTIKASI -->
+  <main id="app">
+    <div class="view">
+    <div class="auth-page auth-success-page">
+      <a href="index.html" class="auth-success-header">
+        <img src="./assets/logo.png" alt="Logo AgriBibit">
+        <span>AgriBibit</span>
+      </a>
+
+      <div class="auth-success-main">
+        <section class="auth-success-card" aria-labelledby="judul-sukses">
+          <div class="auth-success-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M5 12.5l4.5 4.5L19 7.5"/>
+            </svg>
+          </div>
+
+          <h1 id="judul-sukses">Akun berhasil dibuat!</h1>
+          <p class="lead">
+            Selamat datang di AgriBibit, <strong id="regSuccessName">Sahabat Tani</strong>.
+            Akunmu sudah siap dipakai untuk belanja bibit berkualitas langsung dari penangkar.
+          </p>
+
+          <ol class="auth-steps">
+            <li><span class="num">1</span><p>Pilih bibit favoritmu</p></li>
+            <li><span class="num">2</span><p>Checkout dengan mudah</p></li>
+            <li><span class="num">3</span><p>Lacak pengirimanmu</p></li>
+          </ol>
+
+          <div class="auth-actions">
+            <a href="shop.html" class="auth-btn-primary" id="btnStartShop">
+              <span id="btnStartShopLabel">Mulai Belanja</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="blog.html" class="auth-link-guide">
+              Lihat Panduan Bercocok Tanam
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+
+      <div class="auth-success-footer">&copy; 2026 AgriBibit Indonesia. Hak cipta dilindungi.</div>
+    </div>
+    </div>
+  </main>
 </body>
 </html>

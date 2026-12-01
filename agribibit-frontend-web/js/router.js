@@ -125,9 +125,12 @@ const Router = (() => {
     if (typeof cleanup === 'function') cleanup();
     cleanup = null;
 
-    const view = document.createElement('div');
-    view.className = 'view';
-    app.replaceChildren(view);
+    let view = app.querySelector('.view');
+    if (!view) {
+      view = document.createElement('div');
+      view.className = 'view';
+      app.replaceChildren(view);
+    }
     cleanup = renderFn(view, params);
 
     window.scrollTo(0, 0);

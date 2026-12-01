@@ -14,8 +14,313 @@
 <script src="js/pengaturan.js" defer></script>
 </head>
 <body data-page="pengaturan" data-title="Profil Admin & Keamanan" data-crumb="Pengaturan">
-<div id="content" style="display:flex;flex-direction:column;gap:20px">
-<div class="hd" style="margin:0;align-items:center"><div><h2 class="pt">Pengaturan</h2><p class="ps">Kelola informasi profil, preferensi akun operasional, dan perlindungan keamanan akses</p></div></div><section class="set"><aside class="card" style="display:flex;flex-direction:column;gap:12px;text-align:center"><div class="bigav" id="av"><img id="avImg" src="assets/admin-ab.png" alt="Foto profil admin"><label class="cam" title="Ubah foto" data-i="cam"><input type="file" id="ph" accept="image/*" hidden></label></div><b style="font-size:20px" id="pN"></b><span class="ps" style="margin:-8px 0 0" id="pR"></span><div><span class="dotp g">Aktif</span></div><label class="btn" style="justify-content:center;cursor:pointer" data-i="imgup" for="ph">Ubah Foto</label><div style="text-align:left;margin-top:10px"><div class="kv"><span>Hub Penugasan</span><b>Hub JKT-01</b></div><div class="kv"><span>Tanggal Bergabung</span><b>15 Jan 2024</b></div><div class="kv"><span>Role Sistem</span><span class="bd g" style="color:#0F5238">Super Admin Gudang</span></div></div><div style="flex:1"></div><button class="btn out" id="lo" data-i="out">Keluar dari Akun</button></aside><form class="card" id="pf" novalidate><div class="hd" style="margin-bottom:6px"><div style="display:flex;gap:14px;align-items:center"><span class="sico sq" data-i="idc"></span><div><h2>Informasi Profil</h2><p class="sub2">Perbarui identitas staf dan kontak operasional distribusi</p></div></div></div><div class="form2"><label class="fld">Nama Lengkap<input name="nama" autocomplete="off"></label><label class="fld">Jabatan<input name="jabatan" autocomplete="off"></label><label class="fld">Email Operasional<input name="email" type="email" autocomplete="off"></label><label class="fld">Hub / Lokasi Gudang<input name="hub" autocomplete="off"></label><label class="fld">Bahasa Antarmuka<select name="bahasa"><option>Bahasa Indonesia (ID)</option><option>English (EN)</option></select></label></div><p class="err" id="pE" role="alert" style="margin:12px 0 0"></p><p class="ps" id="pOk" role="status" style="margin:0;color:#0F5238;font-weight:600"></p><div class="filters" style="justify-content:flex-end;margin-top:12px;border-top:1px solid #E2E3DE;padding-top:18px"><button type="button" class="btn" id="pC">Batal</button><button type="submit" class="btn pri">Simpan Perubahan</button></div></form></section><section class="card" id="heroCard"><div class="hd"><div style="display:flex;gap:14px;align-items:center"><span class="sico sq" data-i="imgup"></span><div><h2>Foto Hero Web Buyer</h2><p class="sub2">Atur foto utama di bagian paling atas Beranda toko yang dilihat pembeli</p></div></div><span class="badge" id="hrState">Bawaan</span></div><div class="heroset"><div class="heroprev"><img id="hrImg" alt="Pratinjau foto hero web buyer"></div><div class="herobox"><p class="ps" style="margin:0">Gunakan foto berorientasi persegi dengan objek di tengah dan latar terang. Gambar otomatis diperkecil ke lebar 1200 px.</p><div class="filters" style="justify-content:flex-start"><label class="btn pri" for="hrFile" style="cursor:pointer" data-i="imgup">Pilih Foto Baru</label><input type="file" id="hrFile" accept="image/*" hidden><button type="button" class="btn" id="hrReset" hidden>Kembalikan ke Bawaan</button><a class="btn" id="hrDl" download="hero-plant.jpg" hidden data-i="dl">Unduh Foto</a></div><p class="err" id="hrE" role="alert" style="margin:0"></p><p class="ps" id="hrOk" role="status" style="margin:0;color:#0F5238;font-weight:600"></p></div></div></section><section class="card"><div class="hd"><div style="display:flex;gap:14px;align-items:center"><span class="sico sq gy" data-i="devices"></span><div><h2>Aktivitas Login Terakhir</h2><p class="sub2">Daftar perangkat yang baru-baru ini mengakses akun operasional Anda</p></div></div><span class="badge" id="sCnt"></span></div><div class="tw"><table class="tbl"><thead><tr><th>Perangkat</th><th>Lokasi</th><th>Waktu</th><th>IP Address</th><th>Status &amp; Aksi</th></tr></thead><tbody id="ses"></tbody></table></div></section><dialog id="lod"><h2 style="margin:0">Keluar dari akun?</h2><p class="ps" style="margin:10px 0 22px">Kamu akan diarahkan ke halaman login.</p><div class="filters" style="justify-content:flex-end"><button class="btn" id="loC">Batal</button><button class="btn pri" id="loOk">Ya, Keluar</button></div></dialog>
-</div>
+  <div class="shell">
+    <!-- SIDEBAR NAVIGASI -->
+    <aside class="side" id="side">
+      <div class="brand">
+        <img class="logo" src="assets/logo.png" alt="Logo AgriBibit">
+        <div>
+          <b>AgriBibit</b>
+          <small>Bibit Nusantara</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Menu utama">
+        <a class="" href="index.html" data-page-link="dashboard">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="" data-nav-group="produk">
+          <button class="grp" type="button" aria-expanded="false">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <span>Produk</span>
+            <svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sub">
+            <a class="" href="produk.html?kategori=sayur" data-page-link="produk-sayur">Bibit Sayur</a>
+            <a class="" href="produk.html?kategori=buah" data-page-link="produk-buah">Bibit Buah</a>
+            <a class="" href="produk.html?kategori=hias" data-page-link="produk-hias">Bibit Tanaman Hias</a>
+          </div>
+        </div>
+
+        <div class="" data-nav-group="pesanan">
+          <button class="grp" type="button" aria-expanded="false">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+            <span>Pesanan</span>
+            <svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sub">
+            <a class="hc" href="pesanan.html" data-page-link="pesanan-semua">
+              <span>Semua Pesanan</span>
+              <span class="cnt" id="cntSemua">0</span>
+            </a>
+            <a class="hc" href="pesanan-proses.html" data-page-link="pesanan-proses">
+              <span>Proses</span>
+              <span class="cnt" id="cntProses">0</span>
+            </a>
+            <a class="" href="pesanan-pengiriman.html" data-page-link="pesanan-pengiriman">Pengiriman</a>
+          </div>
+        </div>
+
+        <div class="" data-nav-group="laporan">
+          <button class="grp" type="button" aria-expanded="false">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            <span>Laporan</span>
+            <svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sub">
+            <a class="" href="laporan-penjualan.html" data-page-link="laporan-penjualan">Laporan Penjualan</a>
+            <a class="" href="laporan-stok.html" data-page-link="laporan-stok">Laporan Stok</a>
+            <a class="" href="laporan-pengiriman.html" data-page-link="laporan-pengiriman">Laporan Pengiriman</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="hub">
+        <a class="grp nav-set on" href="pengaturan.html" data-page-link="pengaturan">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Pengaturan</span>
+        </a>
+        <div class="hubtag">
+          <span class="dot"></span>
+          <b>Hub JKT-01</b>
+          <em>Aktif</em>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <!-- HEADER ATAS -->
+      <header class="top" id="top">
+        <button class="iconbtn menu-btn" id="menuBtn" type="button" aria-label="Buka menu">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+        <div>
+          <p class="crumb">Pengaturan / <b id="topCrumbTitle">Profil Admin & Keamanan</b></p>
+          <h1 id="topTitle">Profil Admin & Keamanan</h1>
+        </div>
+        <label class="search">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <input type="search" placeholder="Cari bibit, no resi, atau penerima..." aria-label="Cari">
+        </label>
+        <button class="iconbtn" type="button" aria-label="Notifikasi">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+          <i></i>
+        </button>
+        <a class="me" href="pengaturan.html" title="Pengaturan profil">
+          <span class="av"><img src="assets/admin-ab.png" alt="Profil"></span>
+          <div>
+            <b id="topProfName">AgriBibit Admin</b>
+            <small id="topProfRole">Distribusi Bibit</small>
+          </div>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </header>
+
+      <!-- KONTEN UTAMA -->
+      <div id="content" style="display:flex;flex-direction:column;gap:20px">
+      <div class="hd" style="margin:0;align-items:center">
+        <div>
+          <h2 class="pt">
+            Pengaturan
+          </h2>
+          <p class="ps">
+            Kelola informasi profil, preferensi akun operasional, dan perlindungan keamanan akses
+          </p>
+        </div>
+      </div>
+      <section class="set">
+        <aside class="card" style="display:flex;flex-direction:column;gap:12px;text-align:center">
+          <div class="bigav" id="av">
+            <img id="avImg" src="assets/admin-ab.png" alt="Foto profil admin">
+            <label class="cam" title="Ubah foto" data-i="cam">
+              <input type="file" id="ph" accept="image/*" hidden>
+            </label>
+          </div>
+          <b style="font-size:20px" id="pN"></b><span class="ps" style="margin:-8px 0 0" id="pR"></span>
+          <div>
+            <span class="dotp g">Aktif</span>
+          </div>
+          <label class="btn" style="justify-content:center;cursor:pointer" data-i="imgup" for="ph">
+            Ubah Foto
+          </label>
+          <div style="text-align:left;margin-top:10px">
+            <div class="kv">
+              <span>Hub Penugasan</span><b>Hub JKT-01</b>
+            </div>
+            <div class="kv">
+              <span>Tanggal Bergabung</span><b>15 Jan 2024</b>
+            </div>
+            <div class="kv">
+              <span>Role Sistem</span><span class="bd g" style="color:#0F5238">Super Admin Gudang</span>
+            </div>
+          </div>
+          <div style="flex:1">
+          </div>
+          <button class="btn out" id="lo" data-i="out">
+            Keluar dari Akun
+          </button>
+        </aside>
+        <form class="card" id="pf" novalidate>
+          <div class="hd" style="margin-bottom:6px">
+            <div style="display:flex;gap:14px;align-items:center">
+              <span class="sico sq" data-i="idc"></span>
+              <div>
+                <h2>
+                  Informasi Profil
+                </h2>
+                <p class="sub2">
+                  Perbarui identitas staf dan kontak operasional distribusi
+                </p>
+              </div>
+            </div>
+          </div>
+          <div class="form2">
+            <label class="fld">
+              Nama Lengkap
+              <input name="nama" autocomplete="off">
+            </label>
+            <label class="fld">
+              Jabatan
+              <input name="jabatan" autocomplete="off">
+            </label>
+            <label class="fld">
+              Email Operasional
+              <input name="email" type="email" autocomplete="off">
+            </label>
+            <label class="fld">
+              Hub / Lokasi Gudang
+              <input name="hub" autocomplete="off">
+            </label>
+            <label class="fld">
+              Bahasa Antarmuka
+              <select name="bahasa">
+                <option>
+                  Bahasa Indonesia (ID)
+                </option>
+                <option>
+                  English (EN)
+                </option>
+              </select>
+            </label>
+          </div>
+          <p class="err" id="pE" role="alert" style="margin:12px 0 0">
+          </p>
+          <p class="ps" id="pOk" role="status" style="margin:0;color:#0F5238;font-weight:600">
+          </p>
+          <div class="filters" style="justify-content:flex-end;margin-top:12px;border-top:1px solid #E2E3DE;padding-top:18px">
+            <button type="button" class="btn" id="pC">
+              Batal
+            </button>
+            <button type="submit" class="btn pri">
+              Simpan Perubahan
+            </button>
+          </div>
+        </form>
+      </section>
+      <section class="card" id="heroCard">
+        <div class="hd">
+          <div style="display:flex;gap:14px;align-items:center">
+            <span class="sico sq" data-i="imgup"></span>
+            <div>
+              <h2>
+                Foto Hero Web Buyer
+              </h2>
+              <p class="sub2">
+                Atur foto utama di bagian paling atas Beranda toko yang dilihat pembeli
+              </p>
+            </div>
+          </div>
+          <span class="badge" id="hrState">Bawaan</span>
+        </div>
+        <div class="heroset">
+          <div class="heroprev">
+            <img id="hrImg" alt="Pratinjau foto hero web buyer">
+          </div>
+          <div class="herobox">
+            <p class="ps" style="margin:0">
+              Gunakan foto berorientasi persegi dengan objek di tengah dan latar terang. Gambar otomatis diperkecil ke lebar 1200 px.
+            </p>
+            <div class="filters" style="justify-content:flex-start">
+              <label class="btn pri" for="hrFile" style="cursor:pointer" data-i="imgup">
+                Pilih Foto Baru
+              </label>
+              <input type="file" id="hrFile" accept="image/*" hidden>
+              <button type="button" class="btn" id="hrReset" hidden>
+                Kembalikan ke Bawaan
+              </button>
+              <a class="btn" id="hrDl" download="hero-plant.jpg" hidden data-i="dl">Unduh Foto</a>
+            </div>
+            <p class="err" id="hrE" role="alert" style="margin:0">
+            </p>
+            <p class="ps" id="hrOk" role="status" style="margin:0;color:#0F5238;font-weight:600">
+            </p>
+          </div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="hd">
+          <div style="display:flex;gap:14px;align-items:center">
+            <span class="sico sq gy" data-i="devices"></span>
+            <div>
+              <h2>
+                Aktivitas Login Terakhir
+              </h2>
+              <p class="sub2">
+                Daftar perangkat yang baru-baru ini mengakses akun operasional Anda
+              </p>
+            </div>
+          </div>
+          <span class="badge" id="sCnt"></span>
+        </div>
+        <div class="tw">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th>
+                  Perangkat
+                </th>
+                <th>
+                  Lokasi
+                </th>
+                <th>
+                  Waktu
+                </th>
+                <th>
+                  IP Address
+                </th>
+                <th>
+                  Status &amp; Aksi
+                </th>
+              </tr>
+            </thead>
+            <tbody id="ses">
+            </tbody>
+          </table>
+        </div>
+      </section>
+      <dialog id="lod">
+        <h2 style="margin:0">
+          Keluar dari akun?
+        </h2>
+        <p class="ps" style="margin:10px 0 22px">
+          Kamu akan diarahkan ke halaman login.
+        </p>
+        <div class="filters" style="justify-content:flex-end">
+          <button class="btn" id="loC">
+            Batal
+          </button>
+          <button class="btn pri" id="loOk">
+            Ya, Keluar
+          </button>
+        </div>
+      </dialog>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="copy">© 2026 AgriBibit</footer>
+    </div>
+  </div>
 </body>
 </html>
