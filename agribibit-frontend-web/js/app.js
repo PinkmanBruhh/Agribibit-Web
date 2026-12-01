@@ -71,8 +71,8 @@ function bindGlobalEvents() {
       wish.setAttribute('aria-pressed', String(on));
       wish.classList.toggle('is-active', on);
       wish.setAttribute('aria-label', `${on ? 'Hapus' : 'Simpan'} ${wish.dataset.name} ${on ? 'dari' : 'ke'} wishlist`);
-      const svg = wish.querySelector('svg');
-      if (svg) svg.setAttribute('fill', on ? 'currentColor' : 'none');
+      const img = wish.querySelector('img');
+      if (img) img.src = on ? './assets/icons/heart-filled.svg' : './assets/icons/heart.svg';
       return;
     }
 

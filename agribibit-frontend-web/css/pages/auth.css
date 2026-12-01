@@ -58,7 +58,7 @@ body.is-auth-page {
   text-decoration: none;
 }
 
-.auth-brand img {
+.auth-brand img:not(.ic-img) {
   width: 52px;
   height: 52px;
   border-radius: 14px;
@@ -365,7 +365,7 @@ body.is-auth-page {
   background: #F7FAF8;
 }
 
-.auth-btn-google img {
+.auth-btn-google img:not(.ic-img) {
   width: 20px;
   height: 20px;
 }
@@ -540,7 +540,7 @@ body.is-auth-page {
   text-decoration: none;
 }
 
-.auth-success-header img {
+.auth-success-header img:not(.ic-img) {
   width: 44px;
   height: 44px;
   border-radius: 12px;

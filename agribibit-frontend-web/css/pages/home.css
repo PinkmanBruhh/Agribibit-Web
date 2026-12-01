@@ -193,7 +193,7 @@
   line-height: 1.45;
   color: #5B6B60;
 }
-.bento__item img {
+.bento__item img:not(.ic-img) {
   position: absolute;
   pointer-events: none;
   transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -250,7 +250,7 @@
 .bento__item--1 {
   background: linear-gradient(125deg, #FDF5E9 0%, #FEF6EA 55%, #FDF7EA 100%);
 }
-.bento__item--1 img {
+.bento__item--1 img:not(.ic-img) {
   inset: 0 -2% 0 auto;
   width: 58%;
   height: 100%;
@@ -259,19 +259,19 @@
   transform: scale(1.18);
   transform-origin: center 65%;
 }
-.bento__item--1:hover img { transform: scale(1.24); }
+.bento__item--1:hover img:not(.ic-img) { transform: scale(1.24); }
 
 .bento__item--2 {
   background: linear-gradient(135deg, #D9F4CD 0%, #CFF1C0 55%, #BFE9A7 100%);
 }
-.bento__item--2 img {
+.bento__item--2 img:not(.ic-img) {
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: right center;
 }
-.bento__item--2:hover img { transform: scale(1.05); }
+.bento__item--2:hover img:not(.ic-img) { transform: scale(1.05); }
 .bento__item--2 .bento__content { max-width: 52%; }
 
 .bento__item--3 {
@@ -279,7 +279,7 @@
   align-items: flex-start;
   background: linear-gradient(135deg, #FDF7EE 0%, #FAF1E6 55%, #F7ECDE 100%);
 }
-.bento__item--3 img {
+.bento__item--3 img:not(.ic-img) {
   inset: 0;
   width: 100%;
   height: 100%;
@@ -288,13 +288,13 @@
   transform: scale(1.1);
   transform-origin: center 70%;
 }
-.bento__item--3:hover img { transform: scale(1.16); }
+.bento__item--3:hover img:not(.ic-img) { transform: scale(1.16); }
 
 .bento__item--4 {
   background: linear-gradient(135deg, #E4F5E7 0%, #DFEFE1 55%, #D9E9DB 100%);
   padding-right: 52px;
 }
-.bento__item--4 img {
+.bento__item--4 img:not(.ic-img) {
   inset: 0 auto 0 -4%;
   width: 58%;
   height: 100%;
@@ -305,7 +305,7 @@
   -webkit-mask-image: linear-gradient(to right, #000 78%, transparent 100%);
   mask-image: linear-gradient(to right, #000 78%, transparent 100%);
 }
-.bento__item--4:hover img { transform: scale(1.18); }
+.bento__item--4:hover img:not(.ic-img) { transform: scale(1.18); }
 .bento__item--4 .bento__content--right {
   max-width: 48%;
 }
@@ -313,14 +313,14 @@
 .bento__item--5 {
   background: #0D4F19;
 }
-.bento__item--5 img {
+.bento__item--5 img:not(.ic-img) {
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: right center;
 }
-.bento__item--5:hover img { transform: scale(1.05); }
+.bento__item--5:hover img:not(.ic-img) { transform: scale(1.05); }
 .bento__item--5 .bento__content {
   max-width: 64%;
   padding: 6px 0;
@@ -352,7 +352,7 @@
 .bento__item--6 {
   background: linear-gradient(135deg, #E6F3E6 0%, #DFEEE0 55%, #D9E7DA 100%);
 }
-.bento__item--6 img {
+.bento__item--6 img:not(.ic-img) {
   inset: 0 auto 0 -2%;
   width: 54%;
   height: 100%;
@@ -363,7 +363,7 @@
   -webkit-mask-image: linear-gradient(to right, #000 76%, transparent 100%);
   mask-image: linear-gradient(to right, #000 76%, transparent 100%);
 }
-.bento__item--6:hover img { transform: scale(1.22); }
+.bento__item--6:hover img:not(.ic-img) { transform: scale(1.22); }
 .bento__item--6 .bento__content--right {
   max-width: 52%;
 }
@@ -428,8 +428,8 @@
   border-radius: 24px;
   background: #1B4D2E;
 }
-.news-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
-.news-card:hover img { transform: scale(1.06); }
+.news-card img:not(.ic-img) { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+.news-card:hover img:not(.ic-img) { transform: scale(1.06); }
 .news-card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 35%, rgba(14, 39, 23, 0.88) 100%); }
 .news-card__date { position: absolute; top: 12px; left: 12px; z-index: 1; padding: 4px 10px; border-radius: 6px; background: rgba(255,255,255,0.95); font-size: 0.6875rem; font-weight: 700; color: #1B4D2E; text-transform: uppercase; letter-spacing: 0.04em; }
 .news-card__body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; display: flex; align-items: flex-end; gap: 12px; padding: 16px; }

@@ -83,7 +83,7 @@
   border-color: #1B4D2E;
   opacity: 1;
 }
-.pd-thumb img {
+.pd-thumb img:not(.ic-img) {
   width: 100%;
   height: 100%;
   object-fit: cover;
