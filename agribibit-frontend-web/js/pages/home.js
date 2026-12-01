@@ -56,7 +56,7 @@ Pages.home = function (view) {
             <div class="float-card__grow">
               <strong>Kelembapan</strong>
               <div class="progress"><div class="progress__bar progress__bar--secondary float-card__bar"></div></div>
-              <span>72% optimal</span>
+              <span>70% optimal</span>
             </div>
           </div>
           <div class="float-card float-card--sun">
@@ -72,7 +72,7 @@ Pages.home = function (view) {
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Kenapa harus menanam</span>
-          <h2 class="section-title">Tanaman Membuat Hidup Lebih Baik</h2>
+          <h2 class="section-title">Tanaman Membuat Hidup <span style="color: #17ca41;">Lebih Baik</span></h2>
         </div>
         <div class="why__cards reveal">
           ${featureCards.map((f) => `
@@ -92,7 +92,7 @@ Pages.home = function (view) {
       <div class="container">
         <div class="section-head reveal">
           <span class="eyebrow">Semua Bibit</span>
-          <h2 class="section-title">Jelajahi Bibit Terbaik Kami</h2>
+          <h2 class="section-title"> <span style="color: #17ca41;">Jelajahi</span> Bibit Terbaik Kami</h2>
         </div>
 
         <div class="tabs reveal" role="tablist" aria-label="Kategori bibit">
