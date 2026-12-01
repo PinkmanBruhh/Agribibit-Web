@@ -93,7 +93,7 @@
   shell.innerHTML =
     '<aside class="side" id="side"><div class="brand"><img class="logo" src="assets/logo.png" alt="AgriBibit" width="42" height="42"><div><b>AgriBibit</b><small>Bibit Nusantara</small></div></div>' +
     '<nav class="nav" aria-label="Menu utama">' + nav + '</nav>' +
-    '<div class="hub"><a class="nav-set' + (page === 'pengaturan' ? ' on' : '') + '" href="pengaturan.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:var(--mut)">' + icon('gear') + 'Pengaturan</a>' +
+    '<div class="hub"><a class="nav-set' + (page === 'pengaturan' ? ' on' : '') + '" href="pengaturan.html" style="display:flex;align-items:center;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;color:#5D5F5B">' + icon('gear') + 'Pengaturan</a>' +
     '<div class="hubtag"><span class="dot"></span>Hub JKT-01<em>Aktif</em></div></div></aside>' +
     '<div class="main"><header class="top"><button class="iconbtn menu-btn" id="menuBtn" aria-label="Buka menu">' + icon('menu') + '</button>' +
     '<div>' + (body.dataset.crumb ? '<div class="crumb">' + body.dataset.crumb + ' / <b>' + body.dataset.title + '</b></div>' : '') + '<h1>' + (body.dataset.title || '') + '</h1>' + (sub ? '<p>' + sub + '</p>' : '') + '</div>' +

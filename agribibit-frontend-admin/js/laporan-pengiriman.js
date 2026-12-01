@@ -22,7 +22,7 @@
         (!cat.value || r[3] === cat.value) && (!st.value || r[5] === st.value);
     });
     tbody.innerHTML = shown.length ? shown.map(function (r, i) {
-      return '<tr class="ani" style="--i:' + i + '"><td class="mono">' + String(i + 1).padStart(2, '0') + '</td><td><b>' + esc(r[0]) + '</b></td><td class="mono">' + r[1] +
+      return '<tr class="ani" style="animation-delay:' + (i * 70) + 'ms"><td class="mono">' + String(i + 1).padStart(2, '0') + '</td><td><b>' + esc(r[0]) + '</b></td><td class="mono">' + r[1] +
         '</td><td>' + esc(r[2]) + '</td><td class="mono"><b>' + rp(r[4]) + '</b></td><td><span class="pill ' + (r[5] === 'Delivered' ? 'ok' : 'wait') + '">' + r[5] + '</span></td><td><button class="kebab" aria-label="Aksi">⋮</button></td></tr>';
     }).join('') : '<tr><td colspan="7" class="empty">Tidak ada pengiriman yang cocok. Ubah kata kunci atau filter.</td></tr>';
     count.innerHTML = 'Menampilkan <b>' + shown.length + '</b> dari <b>142</b> pengiriman';

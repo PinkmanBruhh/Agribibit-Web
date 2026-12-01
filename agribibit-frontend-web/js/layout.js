@@ -80,10 +80,10 @@ const Header = (() => {
       </form>
       <nav class="hd-drawer__nav">
         ${NAV_LINKS.map((l) => `<a href="${l.href}" data-nav="${l.to}" data-act="close-menu" class="hd-drawer__link">${l.label}</a>`).join('')}
-        <hr style="border:0;border-top:1px solid var(--border);margin:8px 0" />
+        <hr style="border:0;border-top:1px solid #DCE8DD;margin:8px 0" />
         ${AuthUser.isLoggedIn()
           ? `<a href="riwayat-pesanan.html" data-act="close-menu" class="hd-drawer__link">Akun Saya (${esc(AuthUser.get().name)})</a>
-             <a href="index.html" data-act="logout-drawer" class="hd-drawer__link" style="color:var(--error)">Keluar dari Akun</a>`
+             <a href="index.html" data-act="logout-drawer" class="hd-drawer__link" style="color:#D32F2F">Keluar dari Akun</a>`
           : `<a href="login.html" data-act="close-menu" class="hd-drawer__link">Masuk</a>
              <a href="register.html" data-act="close-menu" class="hd-drawer__link">Daftar Akun</a>`}
       </nav>

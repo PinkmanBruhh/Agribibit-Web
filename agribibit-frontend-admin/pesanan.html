@@ -18,7 +18,7 @@
   <div><h2 class="pt">Semua Pesanan</h2><p class="ps">Pantau seluruh pesanan masuk dari semua status</p></div>
 
   <section class="sc" aria-label="Ringkasan pesanan">
-    <div class="card"><div class="l">Total Pesanan<span class="bd g" id="sNew"></span></div><b id="s0"></b><small style="color:var(--p);font-weight:600">Total transaksi tercatat</small></div>
+    <div class="card"><div class="l">Total Pesanan<span class="bd g" id="sNew"></span></div><b id="s0"></b><small style="color:#0F5238;font-weight:600">Total transaksi tercatat</small></div>
     <div class="card"><div class="l">Dalam Proses<span class="bd y">Antrean</span></div><b id="s1"></b><small>Sedang dikemas di Hub</small></div>
     <div class="card"><div class="l">Dikirim<span class="bd b">Ekspedisi</span></div><b id="s2"></b><small>Dalam perjalanan kurir</small></div>
   </section>
@@ -40,18 +40,18 @@
   </section>
 
   <dialog id="dlg" class="od" aria-labelledby="oNama">
-    <header class="odh"><strong id="oNama"></strong><span class="odc" id="oId"></span><span class="odd" id="oTgl"></span><span class="odd" id="oAddr" style="margin-top:4px;font-weight:500;color:var(--ink)"></span></header>
+    <header class="odh"><strong id="oNama"></strong><span class="odc" id="oId"></span><span class="odd" id="oTgl"></span><span class="odd" id="oAddr" style="margin-top:4px;font-weight:500;color:#1A1C19"></span></header>
     <div class="odl" id="oItems" tabindex="0" aria-label="Rincian barang"></div>
     <div class="ods">
       <div><span>Total harga barang</span><span id="oSub"></span></div>
       <div><span>Ongkos kirim</span><span id="oOng"></span></div>
       <div class="t"><span>Total bayar</span><span id="oTot"></span></div>
-      <div id="oStatWrap" style="border-top:1px solid var(--line);padding-top:10px;margin-top:6px;align-items:center">
+      <div id="oStatWrap" style="border-top:1px solid #E2E3DE;padding-top:10px;margin-top:6px;align-items:center">
         <div>
           <span style="font-weight:700;display:block">Status Gudang / Ekspedisi</span>
-          <small id="oStatHint" style="color:var(--mut);font-size:11.5px;display:block;margin-top:2px">Status Selesai hanya dapat dikonfirmasi oleh Pembeli.</small>
+          <small id="oStatHint" style="color:#5D5F5B;font-size:11.5px;display:block;margin-top:2px">Status Selesai hanya dapat dikonfirmasi oleh Pembeli.</small>
         </div>
-        <select id="oStatSel" style="min-height:38px;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:#fff;font-weight:600">
+        <select id="oStatSel" style="min-height:38px;border:1px solid #E2E3DE;border-radius:10px;padding:0 12px;background:#fff;font-weight:600">
           <option value="Proses">Proses</option>
           <option value="Dikirim">Dikirim</option>
         </select>

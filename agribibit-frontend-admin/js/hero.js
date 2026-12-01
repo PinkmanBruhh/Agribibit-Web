@@ -16,10 +16,10 @@
 
   function apply(src) {
     if (src) {
-      hero.style.setProperty('--hero-img', 'url("' + src + '")');
+      hero.style.backgroundImage = 'url("' + src + '")';
       hero.classList.add('has-photo');
     } else {
-      hero.style.removeProperty('--hero-img');
+      hero.style.backgroundImage = '';
       hero.classList.remove('has-photo');
     }
     resetBtn.hidden = !src;

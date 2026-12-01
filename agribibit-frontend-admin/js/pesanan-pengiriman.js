@@ -97,7 +97,7 @@
         actBtn = '<button class="btn sm" data-sim="' + d.id + '" title="Putar simulasi kurir secara live">Simulasi</button>';
       }
       var pillLabel = d.s === 'Sampai di tujuan' ? 'Menunggu Buyer' : d.s;
-      return '<tr' + (on ? ' style="background:var(--bg)"' : '') + '><td class="id">' + d.id + '</td><td><b>' + esc(d.n) + '</b><div class="ps" style="margin:0;font-size:12px">' + esc(d.p) + '</div></td>' +
+      return '<tr' + (on ? ' style="background:#EDEEE9"' : '') + '><td class="id">' + d.id + '</td><td><b>' + esc(d.n) + '</b><div class="ps" style="margin:0;font-size:12px">' + esc(d.p) + '</div></td>' +
         '<td>' + esc(d.k) + '<div class="ps" style="margin:0;font-size:12px">' + esc(d.kn) + '</div></td><td><span class="resi mn2">' + esc(d.r) + '</span></td><td>' + d.e + '</td>' +
         '<td><span class="dotp ' + (CLS[d.s] || 'b') + '">' + pillLabel + '</span></td><td><div class="filters" style="gap:6px">' + actBtn + '<button class="btn sm' + (on ? ' gr' : '') + '" data-t="' + d.id + '">' + (on ? icon('search') : '') + 'Lacak</button></div></td></tr>';
     }).join('') : '<tr><td colspan="7" class="empty">Tidak ada paket yang cocok.</td></tr>';
@@ -139,7 +139,7 @@
     $('trk').innerHTML =
       '<div class="top3"><span class="lv"><span class="lv-dot ' + dotCls + '"></span>LIVE TRACKING</span><span class="mn2 ps" style="margin:0">' + esc(d.s) + '</span></div>' +
       '<h2 style="font-size:22px;margin:14px 0 2px">Lacak: ' + d.id + '</h2>' +
-      '<p class="ps" style="margin:0 0 10px;color:var(--ink)">' + esc(d.n) + ' \u2022 ' + esc(d.p) + '</p>' +
+      '<p class="ps" style="margin:0 0 10px;color:#1A1C19">' + esc(d.n) + ' \u2022 ' + esc(d.p) + '</p>' +
       '<div class="resi mn2" style="display:block;padding:10px 12px">' + icon('truck').replace('class="ic"', 'class="ic" style="width:14px;height:14px;vertical-align:-2px"') + ' ' + esc(d.k) + ' \u2022 No. Resi ' + esc(d.r) + '</div>' +
       '<div class="adm-route"><div class="adm-route__rail"><div class="adm-route__fill" id="admFill" style="width:' + pct + '%"></div></div><span class="adm-route__truck ' + truckCls + '" id="admTruck" style="left:' + pct + '%">' + (isDone ? icon('check') : icon('truck')) + '</span></div>' +
       '<ul class="tl">' +

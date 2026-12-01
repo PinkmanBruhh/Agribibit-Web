@@ -21,7 +21,7 @@
     var cs = A.categorySales(Y, m);
     rows = cs.rows;
     $('rows').innerHTML = cs.rows.map(function (r) { return '<tr><td><b>' + r.nama + '</b></td><td>' + nf(r.pesanan) + '</td><td>' + nf(r.kirim) + '</td><td>' + rp(r.nilai) + '</td></tr>'; }).join('') +
-      '<tr style="background:var(--bg)"><td><b>TOTAL</b></td><td><b>' + nf(mo.length) + '</b></td><td><b>' + nf(ship) + '</b></td><td class="in-g">' + rp(cs.total) + '</td></tr>';
+      '<tr style="background:#EDEEE9"><td><b>TOTAL</b></td><td><b>' + nf(mo.length) + '</b></td><td><b>' + nf(ship) + '</b></td><td class="in-g">' + rp(cs.total) + '</td></tr>';
   }
   per.addEventListener('change', render);
   $('xl').addEventListener('click', function () {

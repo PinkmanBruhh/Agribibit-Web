@@ -142,7 +142,7 @@
 
       return '<tr>' +
         '<td class="mn2" style="font-size:12px;white-space:nowrap">' + x.timeStr + '</td>' +
-        '<td><b>' + esc(x.nama) + '</b><small class="mn2" style="display:block;color:var(--mut)">' + esc(x.sku) + '</small></td>' +
+        '<td><b>' + esc(x.nama) + '</b><small class="mn2" style="display:block;color:#5D5F5B">' + esc(x.sku) + '</small></td>' +
         '<td><span class="mv-pill ' + x.kind + '">' + x.kindLabel + '</span></td>' +
         '<td><span class="mv-qty ' + x.kind + '">' + sign + nf(x.qty) + '</span></td>' +
         '<td><b>' + esc(x.refTitle) + '</b><small class="ps" style="display:block;margin:2px 0 0;font-size:12px">' + esc(x.refSub) + '</small></td>' +

@@ -92,7 +92,7 @@
     var mo = A.monthOrders(Y, M), buah = A.categorySales(Y, M).rows.filter(function (r) { return r.kat === 'buah'; })[0].nilai;
     var p1 = Math.round(buah / TARGET_BUAH * 100), ship = mo.filter(function (o) { return o.status === 'Dikirim' || o.status === 'Selesai'; }), done = mo.filter(function (o) { return o.status === 'Selesai'; });
     var p2 = ship.length ? Math.round(done.length / ship.length * 100) : 0;
-    [['bar1', p1], ['bar2', p2]].forEach(function (x) { var el = $(x[0]); el.querySelector('b').textContent = x[1] + '%'; el.querySelector('i').style.setProperty('--w', Math.min(100, x[1]) + '%'); });
+    [['bar1', p1], ['bar2', p2]].forEach(function (x) { var el = $(x[0]); el.querySelector('b').textContent = x[1] + '%'; el.querySelector('i').style.width = Math.min(100, x[1]) + '%'; });
   }
 
   var dPct = 0;

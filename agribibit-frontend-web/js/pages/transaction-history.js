@@ -751,7 +751,7 @@ Pages.transactionHistory = function (view) {
 
       if (filtered.length === 0) {
         return `
-          <div class="empty-state" style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:48px 24px">
+          <div class="empty-state" style="background:#ffffff;border:1px solid #DCE8DD;border-radius:16px;padding:48px 24px">
             <span class="empty-state__icon">${icon('ShoppingBag', { size: 32 })}</span>
             <h3 class="empty-state__title">Belum Ada Riwayat Pembelian</h3>
             <p class="empty-state__text">Anda belum memiliki transaksi pembelian bibit pada kategori ini. Yuk mulai pilih bibit tanaman favorit Anda di katalog kami!</p>
@@ -886,7 +886,7 @@ Pages.transactionHistory = function (view) {
                 <div class="txh-profile__stat"><strong>${totalPlanted}</strong><span>Bibit dibeli</span></div>
                 <div class="txh-profile__stat"><strong>14 Hari</strong><span>Garansi tumbuh</span></div>
               </div>
-              <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: center;">
+              <div style="margin-top: 16px; padding-top: 14px; border-top: 1px solid #DCE8DD; display: flex; gap: 8px; justify-content: center;">
                 <button type="button" data-act="logout-user" class="btn btn-outline btn-sm" style="width:100%">Keluar dari Akun</button>
               </div>
             </div>
@@ -913,7 +913,7 @@ Pages.transactionHistory = function (view) {
               </div>
             </div>
 
-            <div id="txh-orders-list" style="display:flex;flex-direction:column;gap:var(--sp-5)">
+            <div id="txh-orders-list" style="display:flex;flex-direction:column;gap:24px">
               ${renderOrders()}
             </div>
           </div>
