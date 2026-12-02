@@ -1,7 +1,7 @@
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var KEY = 'agribibit.profil';
-  var DEF = { nama: 'AgriBibit Admin', jabatan: 'Distribusi Bibit', email: 'admin.distribusi@agribibit.id', hub: 'Hub JKT-01 (Cakung Central)', bahasa: 'Bahasa Indonesia (ID)' };
+  var DEF = { nama: 'AgriBibit Admin', jabatan: 'Distribusi Bibit', email: 'admin.distribusi@agribibit.id', hub: 'Hub MLG-01 (Cakung Central)', bahasa: 'Bahasa Indonesia (ID)' };
   var pr = DEF;
   try { pr = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY)) || {}); } catch (e) { pr = DEF; }
   var f = $('pf');
