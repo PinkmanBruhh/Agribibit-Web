@@ -459,15 +459,27 @@
   margin-bottom: 8px;
 }
 .co-qris-card__frame {
+  position: relative;
   width: 130px;
   height: 130px;
   margin: 0 auto;
+  overflow: hidden;
   border-radius: 8px;
   background: #FAFDF9;
   border: 2px dashed #C4D6C6;
   display: grid;
   place-items: center;
   color: #1B4D2E;
+}
+.co-qris-card__frame img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200px;
+  max-width: none;
+  height: 200px;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
 }
 .co-qris-card__exp {
   font-size: 0.6875rem;

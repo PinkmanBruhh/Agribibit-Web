@@ -50,6 +50,27 @@
   grid-template-columns: repeat(2, 1fr);
   gap: 24px;
 }
+.blog-card[hidden] {
+  display: none;
+}
+.blog-empty {
+  margin-top: 24px;
+  padding: 32px 20px;
+  border: 1px solid #DCE8DD;
+  border-radius: 16px;
+  background: #ffffff;
+  color: #5B6B60;
+  text-align: center;
+}
+.blog-empty__title {
+  margin-bottom: 8px;
+  color: #1B4D2E;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.blog-empty p {
+  font-size: 0.875rem;
+}
 .blog-card {
   background: #ffffff;
   border: 1px solid #DCE8DD;
