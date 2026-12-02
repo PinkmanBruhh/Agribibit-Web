@@ -158,7 +158,9 @@ Pages.checkout = function (view) {
         <div class="co-qris-grid">
           <div class="co-qris-card">
             <div class="co-qris-card__title">QRIS</div>
-            <div class="co-qris-card__frame">${icon('QrCode', { size: 88 })}</div>
+            <div class="co-qris-card__frame">
+              <img src="./assets/icons/download%20(19).jpeg" alt="Kode pembayaran QRIS AgriBibit" />
+            </div>
             <div class="co-qris-card__exp">Kode QR berlaku: <span id="co-qris-timer">${formatMinutes(qrisTimer)}</span></div>
           </div>
           <div>
