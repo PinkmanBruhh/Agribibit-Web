@@ -35,6 +35,7 @@
 .mv-pill.masuk{background:#DDF1E6;color:#145A38}
 .mv-pill.order{background:#E1EEFA;color:#0C5A8A}
 .mv-pill.rusak{background:#FDE8E8;color:#B42323}
+.mv-pill.hapus{background:#FDE8E8;color:#8F1D1D}
 
 .mv-qty{
   font-family:'JetBrains Mono',ui-monospace,monospace;
@@ -44,6 +45,7 @@
 .mv-qty.masuk{color:#145A38}
 .mv-qty.order{color:#0C5A8A}
 .mv-qty.rusak{color:#B42323}
+.mv-qty.hapus{color:#8F1D1D}
 
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chips button{min-height:38px;padding:0 16px;border-radius:99px;border:1px solid #E2E3DE;background:#F4F5F0;cursor:pointer;font-weight:600;font-size:13px}

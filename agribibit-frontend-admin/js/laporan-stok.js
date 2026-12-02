@@ -78,8 +78,8 @@
       return isNaN(d.getTime()) || (d.getFullYear() === Y && d.getMonth() === selMonth);
     }).map(function (mv, idx) {
       var p = prodMap[mv.sku] || { nama: mv.sku, sku: mv.sku, kat: 'hias' };
-      var kind = mv.type === 'masuk' ? 'masuk' : (mv.src === 'rusak' ? 'rusak' : 'order');
-      var kindLabel = kind === 'masuk' ? 'Stok Masuk' : (kind === 'rusak' ? 'Bibit Rusak' : 'Terjual Online');
+      var kind = mv.type === 'masuk' ? 'masuk' : (mv.src === 'rusak' ? 'rusak' : (mv.src === 'hapus' ? 'hapus' : 'order'));
+      var kindLabel = kind === 'masuk' ? 'Stok Masuk' : (kind === 'rusak' ? 'Bibit Rusak' : (kind === 'hapus' ? 'Stok Dihapus' : 'Terjual Online'));
       var refTitle = '';
       var refSub = '';
       if (kind === 'masuk') {
@@ -88,6 +88,9 @@
       } else if (kind === 'rusak') {
         refTitle = 'Alasan: ' + (mv.ref || 'Bibit Rusak');
         refSub = mv.ket ? 'Karantina: ' + mv.ket : 'Stok jual otomatis dipotong';
+      } else if (kind === 'hapus') {
+        refTitle = mv.ref || 'Penghapusan produk';
+        refSub = mv.ket || 'Sisa stok dicatat sebelum produk dihapus dari katalog.';
       } else {
         refTitle = 'Pesanan #' + (mv.ref || 'PS-ONLINE');
         refSub = mv.pembeli ? 'Pembeli: ' + mv.pembeli : 'Checkout Otomatis Web Buyer';

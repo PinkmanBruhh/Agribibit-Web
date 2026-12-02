@@ -227,11 +227,10 @@
   var dd = $('dd'), delIds = [];
   function askDelete(ids) {
     var targets = list().filter(function (p) { return ids.indexOf(p.id) >= 0; });
-    var activeWithStock = targets.filter(function (p) { return p.stok > 0; });
-    if (activeWithStock.length > 0) {
+    if (!ids.length || targets.length !== ids.length) {
       delIds = [];
-      $('dT').textContent = 'Penghapusan Ditolak (Proteksi Audit Stok)';
-      $('dM').textContent = 'Bibit "' + activeWithStock[0].nama + '" masih memiliki stok aktif (' + activeWithStock[0].stok + ' bibit). Demi mencegah manipulasi stok, produk yang masih memiliki persediaan tidak boleh dihapus.';
+      $('dT').textContent = 'Penghapusan Gagal';
+      $('dM').textContent = 'Bibit yang dipilih tidak ditemukan. Muat ulang halaman, lalu coba lagi.';
       $('dOk').hidden = true;
       dd.showModal();
       return;
@@ -239,15 +238,27 @@
     delIds = ids;
     $('dOk').hidden = false;
     var one = ids.length === 1 ? targets[0] : null;
-    $('dT').textContent = one ? 'Hapus ' + one.nama + '?' : 'Hapus ' + ids.length + ' bibit kosong?';
-    $('dM').textContent = 'Hanya produk dengan stok 0 yang dapat dihapus dari katalog.';
+    var activeWithStock = targets.filter(function (p) { return p.stok > 0; });
+    var stockTotal = activeWithStock.reduce(function (total, p) { return total + p.stok; }, 0);
+    $('dT').textContent = one ? 'Hapus ' + one.nama + '?' : 'Hapus ' + ids.length + ' bibit?';
+    $('dM').textContent = stockTotal
+      ? (one
+        ? 'Sisa stok ' + one.stok + ' bibit akan dicatat sebagai mutasi keluar pada riwayat audit. Produk akan dihapus dari katalog.'
+        : 'Sisa stok ' + stockTotal + ' bibit dari ' + activeWithStock.length + ' produk akan dicatat sebagai mutasi keluar pada riwayat audit. Produk akan dihapus dari katalog.')
+      : 'Produk akan dihapus dari katalog. Riwayat mutasi stok yang sudah ada tetap tersimpan.';
     dd.showModal();
   }
   $('dC').addEventListener('click', function () { dd.close(); });
   $('dOk').addEventListener('click', function () {
-    db[K] = list().filter(function (p) { return delIds.indexOf(p.id) < 0; });
+    var result = AgriData.deleteProducts(delIds);
+    if (!result.ok) {
+      $('dT').textContent = 'Penghapusan Gagal';
+      $('dM').textContent = result.message;
+      $('dOk').hidden = true;
+      return;
+    }
     delIds.forEach(function (id) { delete sel[id]; });
-    save(); dd.close(); render();
+    db = AgriData.catalog(); dd.close(); render();
   });
   $('bulk').addEventListener('click', function () { askDelete(Object.keys(sel)); });
 

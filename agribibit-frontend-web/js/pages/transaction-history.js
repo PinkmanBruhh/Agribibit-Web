@@ -25,7 +25,7 @@ Pages.transactionHistory = function (view) {
     1: 'Bermasalah (1/5)',
   };
 
-  const periods = ['30 Hari Terakhir', '3 Bulan', 'Semua Waktu'];
+  const periods = ['30 Hari Terakhir', 'Semua Waktu'];
   let activeTab = 'all';
   let activePeriod = periods[0];
   let searchQuery = '';
