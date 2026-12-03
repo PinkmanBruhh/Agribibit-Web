@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semua Pesanan | AgriBibit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap">
+<link rel="icon" href="assets/logo.png">
+<link rel="stylesheet" href="css/style.css">
+<script src="js/data.js" defer></script>
+<script src="js/layout.js" defer></script>
+<script src="js/pesanan.js" defer></script>
+</head>
+<body data-page="pesanan-semua" data-title="Semua Pesanan" data-crumb="Pesanan">
+  <div class="shell">
+    <!-- SIDEBAR NAVIGASI -->
+    <aside class="side" id="side">
+      <div class="brand">
+        <img class="logo" src="assets/logo.png" alt="Logo AgriBibit">
+        <div>
+          <b>AgriBibit</b>
+          <small>Bibit Nusantara</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Menu utama">
+        <a class="" href="index.html" data-page-link="dashboard">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Dashboard</span>
+        </a>
+
+        <div class="" data-nav-group="produk">
+          <button class="grp" type="button" aria-expanded="false">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+            <span>Produk</span>
+            <svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sub">
+            <a class="" href="produk.html?kategori=sayur" data-page-link="produk-sayur">Bibit Sayur</a>
+            <a class="" href="produk.html?kategori=buah" data-page-link="produk-buah">Bibit Buah</a>
+            <a class="" href="produk.html?kategori=hias" data-page-link="produk-hias">Bibit Tanaman Hias</a>
+          </div>
+        </div>
+
+        <div class="open" data-nav-group="pesanan">
+          <button class="grp on" type="button" aria-expanded="true">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 10a4 4 0 0 1-8 0"/><path d="M3.103 6.034h17.794"/><path d="M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z"/></svg>
+            <span>Pesanan</span>
+            <svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sub">
+            <a class="on hc" href="pesanan.html" data-page-link="pesanan-semua">
+              <span>Semua Pesanan</span>
+              <span class="cnt" id="cntSemua">0</span>
+            </a>
+            <a class="hc" href="pesanan-proses.html" data-page-link="pesanan-proses">
+              <span>Proses</span>
+              <span class="cnt" id="cntProses">0</span>
+            </a>
+            <a class="" href="pesanan-pengiriman.html" data-page-link="pesanan-pengiriman">Pengiriman</a>
+          </div>
+        </div>
+
+        <div class="" data-nav-group="laporan">
+          <button class="grp" type="button" aria-expanded="false">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+            <span>Laporan</span>
+            <svg class="ic chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="sub">
+            <a class="" href="laporan-penjualan.html" data-page-link="laporan-penjualan">Laporan Penjualan</a>
+            <a class="" href="laporan-stok.html" data-page-link="laporan-stok">Laporan Stok</a>
+            <a class="" href="laporan-pengiriman.html" data-page-link="laporan-pengiriman">Laporan Pengiriman</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="hub">
+        <a class="grp nav-set" href="pengaturan.html" data-page-link="pengaturan">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+          <span>Pengaturan</span>
+        </a>
+        <div class="hubtag">
+          <span class="dot"></span>
+          <b>Hub MLG-01</b>
+          <em>Aktif</em>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <!-- HEADER ATAS -->
+      <header class="top" id="top">
+        <button class="iconbtn menu-btn" id="menuBtn" type="button" aria-label="Buka menu">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+        </button>
+        <div>
+          <p class="crumb">Pesanan / <b id="topCrumbTitle">Semua Pesanan</b></p>
+          <h1 id="topTitle">Semua Pesanan</h1>
+        </div>
+        <label class="search">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <input type="search" placeholder="Cari bibit, no resi, atau penerima..." aria-label="Cari">
+        </label>
+        <button class="iconbtn" type="button" aria-label="Notifikasi">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></svg>
+          <i></i>
+        </button>
+        <a class="me" href="pengaturan.html" title="Pengaturan profil">
+          <span class="av"><img src="assets/admin-ab.png" alt="Profil"></span>
+          <div>
+            <b id="topProfName">AgriBibit Admin</b>
+            <small id="topProfRole">Distribusi Bibit</small>
+          </div>
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+        </a>
+      </header>
+
+      <!-- KONTEN UTAMA -->
+      <div id="content" style="display:flex;flex-direction:column;gap:20px">
+    <div><h2 class="pt">Semua Pesanan</h2><p class="ps">Pantau seluruh pesanan masuk dari semua status</p></div>
+
+      <section class="sc" aria-label="Ringkasan pesanan">
+        <div class="card"><div class="l">Total Pesanan<span class="bd g" id="sNew"></span></div><b id="s0"></b><small style="color:#0F5238;font-weight:600">Total transaksi tercatat</small></div>
+        <div class="card"><div class="l">Dalam Proses<span class="bd y">Antrean</span></div><b id="s1"></b><small>Sedang dikemas di Hub</small></div>
+        <div class="card"><div class="l">Dikirim<span class="bd b">Ekspedisi</span></div><b id="s2"></b><small>Dalam perjalanan kurir</small></div>
+      </section>
+
+      <section class="card" style="padding:26px 0 0">
+        <div style="padding:0 26px">
+          <div class="chips" id="chips" role="group" aria-label="Filter status">
+            <button class="on" data-s="">Semua</button><button data-s="Proses">Proses</button><button data-s="Dikirim">Dikirim</button><button data-s="Selesai">Selesai</button>
+          </div>
+          <div class="bar2">
+            <label class="sbox" data-i="search"><input type="search" id="q" placeholder="Cari ID atau penerima..." aria-label="Cari pesanan"></label>
+            <button class="btn" id="exp" data-i="dl">Ekspor</button>
+          </div>
+        </div>
+        <div class="tw" style="margin:0"><table class="tbl">
+          <thead><tr><th class="no">No</th><th>Kode Pesanan</th><th>Penerima</th><th>Produk</th><th>Tanggal Pesan</th><th>Total Bayar</th><th>Status</th><th class="r">Aksi</th></tr></thead>
+          <tbody id="rows"></tbody></table></div>
+        <div class="foot" style="padding:18px 26px 24px;margin:0"><span id="count"></span><div class="pg" id="pg"></div></div>
+      </section>
+
+      <dialog id="dlg" class="od" aria-labelledby="oNama">
+        <header class="odh"><strong id="oNama"></strong><span class="odc" id="oId"></span><span class="odd" id="oTgl"></span><span class="odd" id="oAddr" style="margin-top:4px;font-weight:500;color:#1A1C19"></span></header>
+        <div class="odl" id="oItems" tabindex="0" aria-label="Rincian barang"></div>
+        <div class="ods">
+          <div><span>Total harga barang</span><span id="oSub"></span></div>
+          <div><span>Ongkos kirim</span><span id="oOng"></span></div>
+          <div class="t"><span>Total bayar</span><span id="oTot"></span></div>
+          <div id="oStatWrap" style="border-top:1px solid #E2E3DE;padding-top:10px;margin-top:6px;align-items:center">
+            <div>
+              <span style="font-weight:700;display:block">Status Gudang / Ekspedisi</span>
+              <small id="oStatHint" style="color:#5D5F5B;font-size:11.5px;display:block;margin-top:2px">Status Selesai hanya dapat dikonfirmasi oleh Pembeli.</small>
+            </div>
+            <select id="oStatSel" style="min-height:38px;border:1px solid #E2E3DE;border-radius:10px;padding:0 12px;background:#fff;font-weight:600">
+              <option value="Proses">Proses</option>
+              <option value="Dikirim">Dikirim</option>
+            </select>
+            <span class="bd g" id="oBuyerDone" hidden style="color:#0F5238">Dikonfirmasi Pembeli</span>
+          </div>
+        </div>
+        <div class="odf" style="display:flex;gap:10px"><button type="button" class="btn" id="dClose" style="flex:1">Tutup</button><button type="button" class="btn pri" id="dSaveStat" style="flex:1">Simpan Status</button></div>
+      </dialog>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="copy">© 2026 AgriBibit</footer>
+    </div>
+  </div>
+</body>
+</html>

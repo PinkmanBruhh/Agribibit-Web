@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Beranda | AgriBibit - Toko Bibit Tanaman Online</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/home.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/router.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/pages/home.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="home">
+  <!-- NAVBAR -->
+  <header class="hd" id="site-header">
+    <div class="hd__inner">
+      <a href="index.html" class="hd-logo" aria-label="AgriBibit beranda">
+        <img src="./assets/logo.png" alt="" class="hd-logo__img" onerror="this.classList.add('is-hidden')" />
+        <span class="hd-logo__text">Agri<span>Bibit</span></span>
+      </a>
+      <nav class="hd__nav" aria-label="Navigasi utama">
+        <a href="index.html" data-nav="/" class="hd__link">Home</a>
+        <a href="shop.html" data-nav="/shop" class="hd__link">Shop</a>
+        <a href="tentang-kami.html" data-nav="/about" class="hd__link">About Us</a>
+        <a href="blog.html" data-nav="/blog" class="hd__link">Blog</a>
+        <a href="hubungi-kami.html" data-nav="/contact" class="hd__link">Contact Us</a>
+      </nav>
+      <div class="hd__actions">
+        <form class="search-field hd__search" data-search role="search">
+          <img src="./assets/icons/search.svg" alt="" width="18" height="18" class="ic-img" />
+          <label for="hd-search" class="sr-only">Cari tanaman</label>
+          <input id="hd-search" type="search" placeholder="Cari bibit..." />
+        </form>
+        <a href="keranjang.html" class="icon-btn icon-btn--ghost hd__cart" aria-label="Keranjang, 0 item">
+          <img src="./assets/icons/shopping-cart.svg" alt="" width="20" height="20" class="ic-img" />
+        </a>
+        <span id="hd-auth-slot" style="display:inline-flex;align-items:center">
+          <a href="login.html" class="btn btn-primary btn-sm hd__login-btn">Masuk</a>
+        </span>
+        <button class="icon-btn icon-btn--ghost hd__menu" data-act="open-menu" aria-label="Buka menu">
+          <img src="./assets/icons/menu.svg" alt="" width="22" height="22" class="ic-img" />
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BOTTOM NAV MOBILE -->
+  <nav class="bnav" aria-label="Navigasi cepat">
+    <a href="index.html" data-nav="/" data-end="1" class="bnav__item" aria-label="Beranda">
+      <span class="bnav__icon"><img src="./assets/icons/house.svg" alt="" width="20" height="20" class="ic-img" /></span>
+    </a>
+    <a href="shop.html" data-nav="/shop" class="bnav__item" aria-label="Belanja">
+      <span class="bnav__icon"><img src="./assets/icons/store.svg" alt="" width="20" height="20" class="ic-img" /></span>
+    </a>
+    <a href="blog.html" data-nav="/blog" class="bnav__item" aria-label="Blog">
+      <span class="bnav__icon"><img src="./assets/icons/book-open.svg" alt="" width="20" height="20" class="ic-img" /></span>
+    </a>
+    <a href="keranjang.html" data-nav="/cart" class="bnav__item" aria-label="Keranjang">
+      <span class="bnav__icon"><img src="./assets/icons/shopping-cart.svg" alt="" width="20" height="20" class="ic-img" /><span data-bnav-badge></span></span>
+    </a>
+    <a href="riwayat-pesanan.html" data-nav="/account/transactions" data-bnav-account="1" class="bnav__item" aria-label="Akun">
+      <span class="bnav__icon"><img src="./assets/icons/user.svg" alt="" width="20" height="20" class="ic-img" /></span>
+    </a>
+  </nav>
+
+  <!-- KONTEN UTAMA -->
+  <main id="app">
+    <div class="view">
+      <div class="home">
+        <!-- HERO -->
+        <section class="hero">
+          <svg class="hero__leaf hero__leaf--tl" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+        <path d="M30 210C70 150 110 100 200 20" stroke="currentColor" stroke-width="2" stroke-linecap="round" opacity=".4" />
+        <path d="M70 156c-30-4-48-24-50-52 30 0 50 20 50 52Z" fill="currentColor" opacity=".16" />
+        <path d="M96 124c-6-30 6-56 32-70 10 28-2 56-32 70Z" fill="currentColor" opacity=".2" />
+        <path d="M104 118c28 6 52-4 66-28-28-10-54 2-66 28Z" fill="currentColor" opacity=".14" />
+        <path d="M140 80c-4-24 6-44 26-56 8 22 0 44-26 56Z" fill="currentColor" opacity=".18" />
+        <path d="M150 74c20 2 38-6 48-24-20-6-40 2-48 24Z" fill="currentColor" opacity=".12" />
+      </svg>
+          <div class="container hero__grid">
+            <div class="hero__copy">
+              <span class="chip chip--soft hero__chip"><img src="./assets/icons/leaf.svg" alt="" width="14" height="14" class="ic-img" /> 100% bibit bersertifikat</span>
+              <h1 class="hero__title">Tanam Bibit, tumbuhkan masa depan <span class="text-accent">hijau</span></h1>
+              <p class="hero__lead">Bibit sayur, buah, dan tanaman hias pilihan dari nursery kami — dikirim segar dengan packing aerasi dan garansi tumbuh.</p>
+              <div class="hero__ctas">
+                <a href="shop.html" class="btn btn-primary btn-lg">Belanja Sekarang <img src="./assets/icons/arrow-right.svg" alt="" width="18" height="18" class="ic-img" /></a>
+                <a href="#cara-kerja" class="hero__watch">
+                  <span class="icon-btn icon-btn--neutral"><img src="./assets/icons/play-filled.svg" alt="" width="16" height="16" class="ic-img" /></span>
+                  Lihat Cara Kerja
+                </a>
+              </div>
+              <ul class="hero__trust">
+                <li><strong>50K+</strong><span>Bibit teradopsi</span></li>
+                <li><strong>4.8</strong><span>Rating pembeli</span></li>
+                <li><strong>14 hari</strong><span>Garansi tumbuh</span></li>
+              </ul>
+            </div>
+
+            <div class="hero__visual">
+              <div class="hero__glow" aria-hidden="true"></div>
+              <img src="./assets/images/hero-cactus.png" alt="Kaktus hijau rimbun dalam pot keramik putih" class="hero__img" fetchpriority="high" />
+              <svg class="hero__curves" viewBox="0 0 520 520" fill="none" aria-hidden="true">
+                <path d="M392 92c-40 4-66 22-82 54" />
+                <path d="M110 236c26 8 44 26 52 52" />
+                <path d="M396 412c-26-4-48-18-60-42" />
+              </svg>
+              <div class="float-card float-card--weather">
+                <span class="float-card__icon"><img src="./assets/icons/cloud-sun.svg" alt="" width="18" height="18" class="ic-img" /></span>
+                <div><strong>Cuaca</strong><span>Cerah, 28°C</span></div>
+              </div>
+              <div class="float-card float-card--wet">
+                <span class="float-card__icon float-card__icon--dark"><img src="./assets/icons/droplets.svg" alt="" width="18" height="18" class="ic-img" /></span>
+                <div class="float-card__grow">
+                  <strong>Kelembapan</strong>
+                  <div class="progress"><div class="progress__bar progress__bar--secondary float-card__bar"></div></div>
+                  <span>72% optimal</span>
+                </div>
+              </div>
+              <div class="float-card float-card--sun">
+                <span class="float-card__icon"><img src="./assets/icons/sun.svg" alt="" width="18" height="18" class="ic-img" /></span>
+                <div><strong>Cahaya</strong><span>9–10 jam/hari</span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- KENAPA HARUS MENANAM -->
+        <section class="section" id="cara-kerja">
+          <div class="container">
+            <div class="section-head reveal">
+              <span class="eyebrow">Kenapa harus menanam</span>
+              <h2 class="section-title" >Tanaman Membuat Hidup <span class="text-accent">Lebih Baik</span></h2>
+            </div>
+            <div class="why__cards reveal">
+              <article class="why-card why-card--home">
+                <img class="why-card__image" src="./assets/images/why-planting-1.jpeg" alt="" loading="lazy" />
+                <div class="why-card__body">
+                  <h3>Hadirkan Alam ke Rumah</h3>
+                  <p>Udara lebih segar, suasana tenang, dan sentuhan hijau di setiap sudut ruangan.</p>
+                </div>
+              </article>
+              <article class="why-card why-card--clean">
+                <img class="why-card__image" src="./assets/images/why-planting-2.jpeg" alt="" loading="lazy" />
+                <div class="why-card__body">
+                  <h3>Tanam Hijau, Hidup Bersih</h3>
+                  <p>Tanaman menyerap CO₂, melepas oksigen, dan menjaga bumi tetap sehat.</p>
+                </div>
+              </article>
+              <article class="why-card why-card--eco">
+                <img class="why-card__image" src="./assets/images/why-planting-3.jpeg" alt="" loading="lazy" />
+                <div class="why-card__body">
+                  <h3>Ekologi &amp; Keberlanjutan</h3>
+                  <p>Media cocopeat organik dan kemasan ramah lingkungan untuk jejak karbon minimal.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- KATALOG BIBIT PILIHAN -->
+        <section class="section">
+          <div class="container">
+            <div class="section-head reveal">
+              <span class="eyebrow">Semua Bibit</span>
+              <h2 class="section-title"><span class="text-accent">Jelajahi</span> Bibit Terbaik Kami</h2>
+            </div>
+
+            <div class="tabs reveal" role="tablist" aria-label="Kategori bibit">
+              <button role="tab" data-tab="Semua Bibit" aria-selected="true" class="tabs__item is-active">Semua Bibit</button>
+              <button role="tab" data-tab="Bibit Buah" aria-selected="false" class="tabs__item">Bibit Buah</button>
+              <button role="tab" data-tab="Bibit Sayur" aria-selected="false" class="tabs__item">Bibit Sayur</button>
+              <button role="tab" data-tab="Tanaman Hias" aria-selected="false" class="tabs__item">Tanaman Hias</button>
+            </div>
+
+            <div class="product-grid" id="home-grid"></div>
+            <div id="home-empty"></div>
+
+            <div class="center-cta">
+              <a href="shop.html" class="btn btn-primary">Lihat Seluruh Katalog <img src="./assets/icons/arrow-right.svg" alt="" width="16" height="16" class="ic-img" /></a>
+            </div>
+          </div>
+        </section>
+
+        <!-- TANAMAN PALING DICINTAI -->
+        <section class="section loved">
+          <div class="container">
+            <div class="section-head reveal">
+              <span class="eyebrow">Favorit pelanggan</span>
+              <h2 class="section-title">Tanaman Paling Dicintai</h2>
+            </div>
+            <div class="carousel reveal">
+              <div class="carousel__track" id="home-track"></div>
+              <div class="carousel__nav">
+                <button class="icon-btn" data-act="track-left" aria-label="Geser ke kiri"><img src="./assets/icons/chevron-left.svg" alt="" width="18" height="18" class="ic-img" /></button>
+                <button class="icon-btn icon-btn--primary" data-act="track-right" aria-label="Geser ke kanan"><img src="./assets/icons/chevron-right.svg" alt="" width="18" height="18" class="ic-img" /></button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- PROMO BENTO -->
+        <section class="section">
+          <div class="container">
+            <div class="section-head reveal">
+              <span class="eyebrow">Trending</span>
+              <h2 class="section-title">Promo &amp; Paket Pilihan</h2>
+            </div>
+
+            <div class="bento reveal">
+              <a href="shop.html" class="bento__item bento__item--1">
+                <div class="bento__content">
+                  <span class="chip chip--accent"><img src="./assets/icons/badge-percent.svg" alt="" width="14" height="14" class="ic-img" /> Hemat 50%</span>
+                  <h3>Best Seller<br>Tanaman Hias</h3>
+                  <p>Tanaman hias pilihan kualitas terbaik.</p>
+                  <span class="btn btn-primary btn-sm">Belanja <img src="./assets/icons/arrow-right.svg" alt="" width="14" height="14" class="ic-img" /></span>
+                </div>
+                <span class="bento__spark bento__spark--right" aria-hidden="true"><i></i><i></i></span>
+                <img src="./assets/produk/monstera-variegata.png" alt="Monstera variegata dalam pot" loading="lazy" />
+              </a>
+
+              <a href="shop.html" class="bento__item bento__item--2">
+                <img src="./assets/produk/paket-kebun-sayur.png" alt="Paket kebun sayur dalam kotak kayu" loading="lazy" />
+                <div class="bento__content">
+                  <h3>Paket Kebun<br>Sayur</h3>
+                  <p>6 bibit sayur +<br>media tanam.</p>
+                  <span class="btn btn-primary btn-sm">Lihat paket <img src="./assets/icons/arrow-right.svg" alt="" width="14" height="14" class="ic-img" /></span>
+                </div>
+              </a>
+
+              <a href="shop.html" class="bento__item bento__item--3">
+                <img src="./assets/produk/sansevieria.png" alt="Sansevieria dalam pot" loading="lazy" />
+                <span class="bento__vertical"><img src="./assets/icons/leaf.svg" alt="" width="13" height="13" class="ic-img" /> Pot Musim Ini</span>
+              </a>
+
+              <a href="shop.html" class="bento__item bento__item--4">
+                <img src="./assets/produk/aglaonema-suksom.png" alt="Aglaonema suksom merah" loading="lazy" />
+                <div class="bento__content bento__content--right">
+                  <h3>Tanaman<br>Premium</h3>
+                  <p>Sehat, segar,<br>dan tahan lama.</p>
+                  <span class="btn btn-primary btn-sm">Belanja <img src="./assets/icons/arrow-right.svg" alt="" width="14" height="14" class="ic-img" /></span>
+                </div>
+                <span class="bento__vertical bento__vertical--corner"><img src="./assets/icons/leaf.svg" alt="" width="13" height="13" class="ic-img" /> Kualitas Nursery</span>
+              </a>
+
+              <a href="shop.html" class="bento__item bento__item--5">
+                <img src="./assets/produk/bibit-buah-okulasi.png" alt="Bibit buah jeruk okulasi" loading="lazy" />
+                <div class="bento__content">
+                  <span class="bento__leaf-badge"><img src="./assets/icons/leaf-filled.svg" alt="" width="22" height="22" class="ic-img" /></span>
+                  <h3>Bibit Buah Okulasi</h3>
+                  <p>Cepat berbuah,<br>diskon hingga 30%</p>
+                  <span class="btn bento__btn-white btn-sm">Pilih bibit <img src="./assets/icons/arrow-right.svg" alt="" width="14" height="14" class="ic-img" /></span>
+                </div>
+              </a>
+
+              <a href="shop.html" class="bento__item bento__item--6">
+                <span class="bento__spark bento__spark--left" aria-hidden="true"><i></i><i></i></span>
+                <img src="./assets/produk/kaktus.png" alt="Kaktus dalam pot putih" loading="lazy" />
+                <div class="bento__content bento__content--right">
+                  <h3>Koleksi<br>Kaktus &amp;<br>Sukulen</h3>
+                  <p>Perawatan minim,<br>cocok untuk pemula.</p>
+                  <span class="btn btn-primary btn-sm">Belanja <img src="./assets/icons/arrow-right.svg" alt="" width="14" height="14" class="ic-img" /></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- TESTIMONI -->
+        <section class="section testi">
+          <div class="container">
+            <div class="section-head reveal">
+              <span class="eyebrow">Testimoni</span>
+              <h2 class="section-title">Ulasan AgriBibit</h2>
+            </div>
+            <div class="testi__grid">
+              <figure class="testi-card reveal reveal-delay-1">
+                <img src="./assets/icons/quote.svg" alt="" width="28" height="28" class="ic-img testi-card__quote" />
+                <span class="stars" aria-label="Rating 5 dari 5"><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /></span>
+                <blockquote>Bibit sampai dalam kondisi segar, daunnya hijau dan akarnya kuat. Packing juga rapi pakai aerasi berventilasi. Sangat recommended!</blockquote>
+                <figcaption>
+                  <span class="testi-card__avatar">AN</span>
+                  <div><strong>Annisa N.</strong><span>Variasi: Semai Remaja + Pot Standar</span></div>
+                </figcaption>
+              </figure>
+              <figure class="testi-card reveal reveal-delay-2">
+                <img src="./assets/icons/quote.svg" alt="" width="28" height="28" class="ic-img testi-card__quote" />
+                <span class="stars" aria-label="Rating 5 dari 5"><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /></span>
+                <blockquote>Sudah 3x order di sini, dari mangga sampai alpukat tumbuh subur semua. Layanan dokter tanamannya juga sangat membantu.</blockquote>
+                <figcaption>
+                  <span class="testi-card__avatar">BW</span>
+                  <div><strong>Bambang W.</strong><span>Variasi: Bibit Buah Okulasi</span></div>
+                </figcaption>
+              </figure>
+              <figure class="testi-card reveal reveal-delay-3">
+                <img src="./assets/icons/quote.svg" alt="" width="28" height="28" class="ic-img testi-card__quote" />
+                <span class="stars" aria-label="Rating 5 dari 5"><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /><img src="./assets/icons/star-filled.svg" alt="" width="14" height="14" class="ic-img" /></span>
+                <blockquote>Warna Aglaonema merahnya asli pekat banget! Packing hidrogel akarnya benar-benar menjaga kelembapan selama pengiriman ke Jakarta.</blockquote>
+                <figcaption>
+                  <span class="testi-card__avatar">CL</span>
+                  <div><strong>Clara L.</strong><span>Variasi: Aglaonema Suksom Merah</span></div>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+
+        <!-- ARTIKEL TERBARU -->
+        <section class="section">
+          <div class="container">
+            <div class="news__head reveal">
+              <div class="section-head section-head--left">
+                <span class="eyebrow">Jurnal AgriBibit</span>
+                <h2 class="section-title">Artikel Terbaru</h2>
+              </div>
+              <a href="blog.html" class="btn btn-outline btn-sm">Lihat Semua <img src="./assets/icons/arrow-right.svg" alt="" width="14" height="14" class="ic-img" /></a>
+            </div>
+            <div class="news__grid">
+              <a href="blog.html" class="news-card reveal reveal-delay-1">
+                <img src="./assets/images/news-1.jpg" alt="Nurturing Your Passion for Plants: Panduan Semai Pemula" loading="lazy" />
+                <span class="news-card__date">17 April 2024</span>
+                <div class="news-card__body">
+                  <h3>Nurturing Your Passion for Plants: Panduan Semai Pemula</h3>
+                  <span class="news-card__arrow"><img src="./assets/icons/arrow-up-right.svg" alt="" width="18" height="18" class="ic-img" /></span>
+                </div>
+              </a>
+              <a href="blog.html" class="news-card reveal reveal-delay-2">
+                <img src="./assets/images/news-2.jpg" alt="Insight into Plant Care &amp; Cultivation Sayuran Organik" loading="lazy" />
+                <span class="news-card__date">7 Mei 2024</span>
+                <div class="news-card__body">
+                  <h3>Insight into Plant Care &amp; Cultivation Sayuran Organik</h3>
+                  <span class="news-card__arrow"><img src="./assets/icons/arrow-up-right.svg" alt="" width="18" height="18" class="ic-img" /></span>
+                </div>
+              </a>
+              <a href="blog.html" class="news-card reveal reveal-delay-3">
+                <img src="./assets/images/news-3.jpg" alt="Koleksi Tanaman Hias Daun Eksotis Terbaik untuk Rumah" loading="lazy" />
+                <span class="news-card__date">21 Juni 2024</span>
+                <div class="news-card__body">
+                  <h3>Koleksi Tanaman Hias Daun Eksotis Terbaik untuk Rumah</h3>
+                  <span class="news-card__arrow"><img src="./assets/icons/arrow-up-right.svg" alt="" width="18" height="18" class="ic-img" /></span>
+                </div>
+              </a>
+              <a href="blog.html" class="news-card reveal reveal-delay-1">
+                <img src="./assets/images/news-4.jpg" alt="Rahasia Tabulampot Buah Tropis Cepat Berbuah Manis" loading="lazy" />
+                <span class="news-card__date">17 Agust 2024</span>
+                <div class="news-card__body">
+                  <h3>Rahasia Tabulampot Buah Tropis Cepat Berbuah Manis</h3>
+                  <span class="news-card__arrow"><img src="./assets/icons/arrow-up-right.svg" alt="" width="18" height="18" class="ic-img" /></span>
+                </div>
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ft">
+    <div class="ft__inner">
+      <div class="ft__brand">
+        <a href="index.html" class="ft__logo">
+          <img src="./assets/logo.png" alt="" onerror="this.classList.add('is-hidden')" />
+          <span>Agri<span>Bibit</span></span>
+        </a>
+        <p class="ft__desc">Bibit tanaman bersertifikat dari nursery kami langsung ke rumah Anda, lengkap dengan packing aerasi dan pendampingan agronomis.</p>
+        <ul class="ft__contact">
+          <li><img src="./assets/icons/map-pin.svg" alt="" width="16" height="16" class="ic-img" /> Jl. Flora Hijau No. 12, Malang, Jawa Timur</li>
+          <li><img src="./assets/icons/phone.svg" alt="" width="16" height="16" class="ic-img" /> +62 812-3456-7890</li>
+          <li><img src="./assets/icons/mail.svg" alt="" width="16" height="16" class="ic-img" /> info@agribibit.id</li>
+          <li><img src="./assets/icons/clock.svg" alt="" width="16" height="16" class="ic-img" /> Senin – Sabtu, 08.00 – 17.00 WIB</li>
+        </ul>
+        <div class="ft__socials">
+          <a href="#" class="icon-btn icon-btn--sm ft__social" aria-label="Instagram"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></a>
+          <a href="#" class="icon-btn icon-btn--sm ft__social" aria-label="Facebook"><img src="./assets/icons/facebook.svg" alt="" width="18" height="18" class="ic-img" /></a>
+          <a href="#" class="icon-btn icon-btn--sm ft__social" aria-label="YouTube"><img src="./assets/icons/youtube.svg" alt="" width="18" height="18" class="ic-img" /></a>
+          <a href="#" class="icon-btn icon-btn--sm ft__social" aria-label="TikTok"><img src="./assets/icons/tiktok.svg" alt="" width="18" height="18" class="ic-img" /></a>
+        </div>
+      </div>
+
+      <div class="ft__col">
+        <h4 class="ft__title">Ikuti di Instagram</h4>
+        <div class="ft__gallery">
+          <a href="#" class="ft__shot" aria-label="Monstera variegata dalam pot"><img src="./assets/produk/monstera-variegata.png" alt="Monstera variegata dalam pot" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+          <a href="#" class="ft__shot" aria-label="Aglaonema suksom merah"><img src="./assets/produk/aglaonema-suksom.png" alt="Aglaonema suksom merah" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+          <a href="#" class="ft__shot" aria-label="Sansevieria lidah mertua"><img src="./assets/produk/sansevieria.png" alt="Sansevieria lidah mertua" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+          <a href="#" class="ft__shot" aria-label="Anggrek bulan putih"><img src="./assets/produk/anggrek-bulan.png" alt="Anggrek bulan putih" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+          <a href="#" class="ft__shot" aria-label="Philodendron birkin"><img src="./assets/produk/philodendron-birkin.png" alt="Philodendron birkin" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+          <a href="#" class="ft__shot" aria-label="Kaktus mini dalam pot"><img src="./assets/produk/kaktus.png" alt="Kaktus mini dalam pot" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+        </div>
+        <a href="#" class="ft__ig-handle">@agribibit.id &rarr;</a>
+      </div>
+
+      <div class="ft__col">
+        <h4 class="ft__title">Belanja</h4>
+        <ul class="ft__list">
+          <li><a href="shop.html">Bibit Buah</a></li>
+          <li><a href="shop.html">Bibit Sayur</a></li>
+          <li><a href="shop.html">Tanaman Hias</a></li>
+          <li><a href="keranjang.html">Keranjang Belanja</a></li>
+          <li><a href="riwayat-pesanan.html">Lacak Pesanan</a></li>
+          <li><a href="login.html">Masuk / Daftar</a></li>
+        </ul>
+      </div>
+
+      <div class="ft__col">
+        <h4 class="ft__title">Informasi</h4>
+        <ul class="ft__list">
+          <li><a href="tentang-kami.html">Tentang Kami</a></li>
+          <li><a href="blog.html">Blog &amp; Panduan</a></li>
+          <li><a href="hubungi-kami.html">Hubungi Kami</a></li>
+          <li><a href="tentang-kami.html">Garansi Tumbuh 14 Hari</a></li>
+          <li><a href="hubungi-kami.html">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft__bottom">
+      <div class="ft__bottom-inner">
+        <span>© 2026 AgriBibit (Bibit Nusantara). Seluruh hak cipta dilindungi.</span>
+        <div class="ft__pay" aria-label="Metode pembayaran">
+          <span class="ft__pay-badge">QRIS</span>
+          <span class="ft__pay-badge">BCA</span>
+          <span class="ft__pay-badge">Mandiri</span>
+          <span class="ft__pay-badge">BRI</span>
+          <span class="ft__pay-badge">BNI</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Detail Bibit | AgriBibit</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages/detail-produk.css">
+  <script src="js/icons.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/ui.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/router.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/pages/product-detail.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-page="productDetail">
+  <!-- NAVBAR -->
+  <header class="hd" id="site-header">
+    <div class="hd__inner">
+      <a href="index.html" class="hd-logo" aria-label="AgriBibit beranda">
+        <img src="./assets/logo.png" alt="" class="hd-logo__img" onerror="this.classList.add('is-hidden')" />
+        <span class="hd-logo__text">Agri<span>Bibit</span></span>
+      </a>
+      <nav class="hd__nav" aria-label="Navigasi utama">
+        <a href="index.html" data-nav="/" class="hd__link">Home</a>
+        <a href="shop.html" data-nav="/shop" class="hd__link">Shop</a>
+        <a href="tentang-kami.html" data-nav="/about" class="hd__link">About Us</a>
+        <a href="blog.html" data-nav="/blog" class="hd__link">Blog</a>
+        <a href="hubungi-kami.html" data-nav="/contact" class="hd__link">Contact Us</a>
+      </nav>
+      <div class="hd__actions">
+        <form class="search-field hd__search" data-search role="search">
+          <img src="./assets/icons/search.svg" alt="" width="18" height="18" class="ic-img" />
+          <label for="hd-search" class="sr-only">Cari tanaman</label>
+          <input id="hd-search" type="search" placeholder="Cari bibit..." />
+        </form>
+        <a href="keranjang.html" class="icon-btn icon-btn--ghost hd__cart" aria-label="Keranjang, 0 item">
+          <img src="./assets/icons/shopping-cart.svg" alt="" width="20" height="20" class="ic-img" />
+        </a>
+        <span id="hd-auth-slot" style="display:inline-flex;align-items:center">
+          <a href="login.html" class="btn btn-primary btn-sm hd__login-btn">Masuk</a>
+        </span>
+        <button class="icon-btn icon-btn--ghost hd__menu" data-act="open-menu" aria-label="Buka menu">
+          <img src="./assets/icons/menu.svg" alt="" width="22" height="22" class="ic-img" />
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- BOTTOM NAV MOBILE -->
+  <nav class="bnav" aria-label="Navigasi cepat">
+    <a href="index.html" data-nav="/" data-end="1" class="bnav__item" aria-label="Beranda">
+      <span class="bnav__icon"><img src="./assets/icons/house.svg" alt="" width="20" height="20" class="ic-img" /></span>
+    </a>
+    <a href="shop.html" data-nav="/shop" class="bnav__item" aria-label="Belanja">
+      <span class="bnav__icon"><img src="./assets/icons/store.svg" alt="" width="20" height="20" class="ic-img" /></span>
+    </a>
+    <a href="blog.html" data-nav="/blog" class="bnav__item" aria-label="Blog">
+      <span class="bnav__icon"><img src="./assets/icons/book-open.svg" alt="" width="20" height="20" class="ic-img" /></span>
+    </a>
+    <a href="keranjang.html" data-nav="/cart" class="bnav__item" aria-label="Keranjang">
+      <span class="bnav__icon"><img src="./assets/icons/shopping-cart.svg" alt="" width="20" height="20" class="ic-img" /><span data-bnav-badge></span></span>
+    </a>
+    <a href="riwayat-pesanan.html" data-nav="/account/transactions" data-bnav-account="1" class="bnav__item" aria-label="Akun">
+      <span class="bnav__icon"><img src="./assets/icons/user.svg" alt="" width="20" height="20" class="ic-img" /></span>
+    </a>
+  </nav>
+
+  <!-- KONTEN UTAMA -->
+  <main id="app">
+    <div class="view">
+      <div class="pd-page">
+        <div class="container">
+          <nav class="pd-breadcrumb" aria-label="Breadcrumb">
+            <a href="index.html" class="pd-breadcrumb__link">Home</a><img src="./assets/icons/chevron-right.svg" alt="" width="14" height="14" class="ic-img" />
+            <a href="shop.html" class="pd-breadcrumb__link">Shop</a><img src="./assets/icons/chevron-right.svg" alt="" width="14" height="14" class="ic-img" />
+            <span class="pd-breadcrumb__link" id="pd-cat-crumb">Bibit Sayur</span><img src="./assets/icons/chevron-right.svg" alt="" width="14" height="14" class="ic-img" />
+            <span class="pd-breadcrumb__current" id="pd-name-crumb">Cabai Rawit Hibrida</span>
+          </nav>
+
+          <div class="pd-grid">
+            <div class="pd-gallery" id="pd-gallery"></div>
+            <div class="pd-info" id="pd-info"></div>
+          </div>
+
+          <section class="pd-tabs-card reveal">
+            <div id="pd-tabs"></div>
+          </section>
+
+          <section class="pd-panel reveal" id="ulasan">
+            <div id="pd-reviews"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="ft">
+    <div class="ft__inner">
+      <div class="ft__brand">
+        <a href="index.html" class="ft__logo">
+          <img src="./assets/logo.png" alt="" onerror="this.classList.add('is-hidden')" />
+          <span>Agri<span>Bibit</span></span>
+        </a>
+        <p class="ft__desc">Bibit tanaman bersertifikat dari nursery kami langsung ke rumah Anda, lengkap dengan packing aerasi dan pendampingan agronomis.</p>
+        <ul class="ft__contact">
+          <li><img src="./assets/icons/map-pin.svg" alt="" width="16" height="16" class="ic-img" /> Jl. Flora Hijau No. 12, Malang, Jawa Timur</li>
+          <li><img src="./assets/icons/phone.svg" alt="" width="16" height="16" class="ic-img" /> +62 812-3456-7890</li>
+          <li><img src="./assets/icons/mail.svg" alt="" width="16" height="16" class="ic-img" /> info@agribibit.id</li>
+          <li><img src="./assets/icons/clock.svg" alt="" width="16" height="16" class="ic-img" /> Senin – Sabtu, 08.00 – 17.00 WIB</li>
+        </ul>
+        <div class="ft__socials">
+          <a href="#" class="icon-btn icon-btn--sm ft__social" aria-label="Instagram"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></a>
+          <a href="#" class="icon-btn icon-btn--sm ft__social" aria-label="Facebook"><img src="./assets/icons/facebook.svg" alt="" width="18" height="18" class="ic-img" /></a>
+          <a href="#" class="icon-btn icon-btn--sm ft__social" aria-label="YouTube"><img src="./assets/icons/youtube.svg" alt="" width="18" height="18" class="ic-img" /></a>
+          <a href="#" class="icon-btn icon-btn--sm ft__social" aria-label="TikTok"><img src="./assets/icons/tiktok.svg" alt="" width="18" height="18" class="ic-img" /></a>
+        </div>
+      </div>
+
+      <div class="ft__col">
+        <h4 class="ft__title">Ikuti di Instagram</h4>
+        <div class="ft__gallery">
+          <a href="#" class="ft__shot" aria-label="Monstera variegata dalam pot"><img src="./assets/produk/monstera-variegata.png" alt="Monstera variegata dalam pot" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+          <a href="#" class="ft__shot" aria-label="Aglaonema suksom merah"><img src="./assets/produk/aglaonema-suksom.png" alt="Aglaonema suksom merah" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+          <a href="#" class="ft__shot" aria-label="Sansevieria lidah mertua"><img src="./assets/produk/sansevieria.png" alt="Sansevieria lidah mertua" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+          <a href="#" class="ft__shot" aria-label="Anggrek bulan putih"><img src="./assets/produk/anggrek-bulan.png" alt="Anggrek bulan putih" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+          <a href="#" class="ft__shot" aria-label="Philodendron birkin"><img src="./assets/produk/philodendron-birkin.png" alt="Philodendron birkin" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+          <a href="#" class="ft__shot" aria-label="Kaktus mini dalam pot"><img src="./assets/produk/kaktus.png" alt="Kaktus mini dalam pot" loading="lazy" /><span class="ft__shot-ov"><img src="./assets/icons/instagram.svg" alt="" width="18" height="18" class="ic-img" /></span></a>
+        </div>
+        <a href="#" class="ft__ig-handle">@agribibit.id &rarr;</a>
+      </div>
+
+      <div class="ft__col">
+        <h4 class="ft__title">Belanja</h4>
+        <ul class="ft__list">
+          <li><a href="shop.html">Bibit Buah</a></li>
+          <li><a href="shop.html">Bibit Sayur</a></li>
+          <li><a href="shop.html">Tanaman Hias</a></li>
+          <li><a href="keranjang.html">Keranjang Belanja</a></li>
+          <li><a href="riwayat-pesanan.html">Lacak Pesanan</a></li>
+          <li><a href="login.html">Masuk / Daftar</a></li>
+        </ul>
+      </div>
+
+      <div class="ft__col">
+        <h4 class="ft__title">Informasi</h4>
+        <ul class="ft__list">
+          <li><a href="tentang-kami.html">Tentang Kami</a></li>
+          <li><a href="blog.html">Blog &amp; Panduan</a></li>
+          <li><a href="hubungi-kami.html">Hubungi Kami</a></li>
+          <li><a href="tentang-kami.html">Garansi Tumbuh 14 Hari</a></li>
+          <li><a href="hubungi-kami.html">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ft__bottom">
+      <div class="ft__bottom-inner">
+        <span>© 2026 AgriBibit (Bibit Nusantara). Seluruh hak cipta dilindungi.</span>
+        <div class="ft__pay" aria-label="Metode pembayaran">
+          <span class="ft__pay-badge">QRIS</span>
+          <span class="ft__pay-badge">BCA</span>
+          <span class="ft__pay-badge">Mandiri</span>
+          <span class="ft__pay-badge">BRI</span>
+          <span class="ft__pay-badge">BNI</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
