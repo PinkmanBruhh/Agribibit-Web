@@ -292,10 +292,70 @@
     return { ok: true, stok: p.stok, rusak: p.rusak || 0 };
   }
 
+  function deleteProducts(ids) {
+    if (!Array.isArray(ids) || !ids.length) return { ok: false, message: 'Pilih setidaknya satu bibit untuk dihapus.' };
+    var requested = {};
+    ids.forEach(function (id) { if (typeof id === 'string' && id) requested[id] = 1; });
+    var requestedIds = Object.keys(requested), targets = [];
+    if (!requestedIds.length) return { ok: false, message: 'Bibit yang dipilih tidak valid.' };
+
+    Object.keys(db.cat).forEach(function (k) {
+      db.cat[k].forEach(function (p) { if (requested[p.id]) targets.push(p); });
+    });
+    if (targets.length !== requestedIds.length) return { ok: false, message: 'Ada bibit yang sudah tidak tersedia. Muat ulang halaman, lalu coba lagi.' };
+
+    var stockRemoved = 0;
+    targets.forEach(function (p) {
+      var qty = Number(p.stok || 0);
+      if (!Number.isInteger(qty) || qty < 0) stockRemoved = NaN;
+      else stockRemoved += qty;
+    });
+    if (!Number.isFinite(stockRemoved)) return { ok: false, message: 'Stok bibit tidak valid. Periksa data sebelum menghapus.' };
+
+    var previousCat = JSON.stringify(db.cat), previousMov = JSON.stringify(db.mov);
+    var nextCat = JSON.parse(previousCat), nextMov = JSON.parse(previousMov);
+    var t = iso(new Date()), pf = rd('agribibit.profil') || {}, actor = pf.nama || 'AgriBibit Admin';
+    targets.forEach(function (p) {
+      var qty = Number(p.stok || 0);
+      if (qty > 0) {
+        nextMov.push({
+          id: 'MV-' + Date.now() + '-' + p.id,
+          t: t,
+          sku: p.sku,
+          qty: qty,
+          before: qty,
+          after: 0,
+          type: 'keluar',
+          src: 'hapus',
+          ref: 'Penghapusan produk',
+          ket: 'Sisa stok dicatat sebelum produk dihapus dari katalog.',
+          petugas: actor
+        });
+      }
+    });
+    Object.keys(nextCat).forEach(function (k) {
+      nextCat[k] = nextCat[k].filter(function (p) { return !requested[p.id]; });
+    });
+
+    if (stockRemoved > 0 && !wr(K.mov, nextMov)) return { ok: false, message: 'Riwayat stok gagal disimpan. Produk tidak dihapus.' };
+    if (!wr(K.cat, nextCat)) {
+      if (stockRemoved > 0 && !wr(K.mov, JSON.parse(previousMov))) {
+        db.mov = rd(K.mov) || nextMov;
+        return { ok: false, message: 'Produk tidak terhapus, tetapi pemulihan riwayat stok gagal. Muat ulang halaman dan periksa riwayat stok.' };
+      }
+      return { ok: false, message: 'Penyimpanan browser penuh. Penghapusan dibatalkan.' };
+    }
+
+    db.cat = nextCat;
+    if (stockRemoved > 0) db.mov = nextMov;
+    return { ok: true, deleted: targets.length, stockRemoved: stockRemoved };
+  }
+
   window.AgriData = {
     KAT: KAT, MON: MON, MONF: MONF,
     catalog: function () { return db.cat; },
     saveCatalog: function (c) { db.cat = c; return wr(K.cat, c); },
+    deleteProducts: deleteProducts,
     products: function () { return flat(db.cat); },
     orders: function () { return db.ord; },
     saveOrders: function (o) { db.ord = o; return wr(K.ord, o); },

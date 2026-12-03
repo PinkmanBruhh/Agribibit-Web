@@ -300,12 +300,25 @@
 
 /* CTA BANNER */
 .about-cta {
-  background: #1B4D2E;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #1B4D2E url('../../assets/images/about-cta.jpg') center 68% / cover no-repeat;
   color: #ffffff;
   border-radius: 32px;
   padding: 64px 32px;
   text-align: center;
   margin-bottom: 64px;
+}
+.about-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgba(10, 45, 28, 0.78), rgba(10, 45, 28, 0.56));
+}
+.about-cta__content {
+  position: relative;
 }
 .about-cta__icon {
   width: 56px;
@@ -333,6 +346,13 @@
   justify-content: center;
   gap: 12px;
   flex-wrap: wrap;
+}
+.about-cta__actions .btn {
+  background: #ffffff;
+  color: #1B4D2E;
+}
+.about-cta__actions .btn:hover {
+  background: #F4FAF4;
 }
 
 @media (max-width: 960px) {
