@@ -35,11 +35,7 @@ Pages.login = function (view) {
   });
 
   btnGoogle.addEventListener('click', () => {
-    AuthUser.set({ name: 'Sumi Hartati', email: 'sumi.hartati@gmail.com' });
-    toast('Berhasil masuk dengan Google!', 'Selamat datang, Sumi Hartati');
-    const next = sessionStorage.getItem('agribibit.redirectAfterLogin') || '/';
-    sessionStorage.removeItem('agribibit.redirectAfterLogin');
-    Router.go(next);
+    toast('Belum tersedia', 'Masuk dengan akun Google akan aktif setelah integrasi Back-End. Silakan login dengan Email atau Mode Guest.', 'error');
   });
 
   btnGuest.addEventListener('click', () => {
